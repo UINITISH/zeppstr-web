@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { RealEstateMarketing } from "@/components/industries/RealEstateMarketing";
 import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
@@ -60,6 +61,14 @@ export async function generateMetadata({
     slug: params.slug,
   });
   if (!industry) return {};
+  // Real estate has a bespoke all-channel page (1 Dec 2026).
+  if (params.slug === "real-estate")
+    return buildMetadata({
+      title: "Real Estate Marketing Agency, Bengaluru: Online, Offline, OOH",
+      description:
+        "Google, Meta, portals, channel partners, events, print and hoardings, run as one system and tracked to bookings. TRU Aquapolis: 75 units closed from our leads.",
+      path: "/industries/real-estate",
+    });
   return buildMetadata({
     title: industry.seoTitle ?? industry.name,
     description: industry.seoDescription ?? industry.heroClaim,
@@ -81,6 +90,7 @@ export default async function IndustryPage({
   });
 
   if (!industry) notFound();
+  if (params.slug === "real-estate") return <RealEstateMarketing />;
 
   const heroImg = industry.heroImage ? sanityImageProps(industry.heroImage, { width: 1600, height: 700 }) : null;
 
