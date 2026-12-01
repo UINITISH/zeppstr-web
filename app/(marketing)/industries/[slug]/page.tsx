@@ -64,7 +64,7 @@ export async function generateMetadata({
   // Real estate has a bespoke all-channel page (1 Dec 2026).
   if (params.slug === "real-estate")
     return buildMetadata({
-      title: "Real Estate Marketing Agency, Bengaluru: Online, Offline, OOH",
+      title: "Real Estate Marketing Agency in Bengaluru",
       description:
         "Google, Meta, portals, channel partners, events, print and hoardings, run as one system and tracked to bookings. TRU Aquapolis: 75 units closed from our leads.",
       path: "/industries/real-estate",
