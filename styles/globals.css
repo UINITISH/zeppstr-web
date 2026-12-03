@@ -32,6 +32,20 @@
 
   /* Motion */
   --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* ── Layout ───────────────────────────────────────────────────────────────
+     Height of the sticky global nav.
+
+     Anything that pins itself beneath the nav must offset by this, not by a
+     hand-measured pixel value. Before this existed the mega-menu dropdown used
+     top-[76px] and the Insights filter bar used top-[85px] — two different
+     guesses at the same measurement, so one of them was always wrong and the
+     filter bar left a 9px gap the page scrolled through.
+
+     Derived from GlobalNav: py-5 (20px top + 20px bottom) around a 30px
+     wordmark and a 38px CTA button, so 40 + 38 = 78px.
+     Change this if the nav padding or the button size changes. */
+  --nav-h: 78px;
 }
 
 @layer base {
@@ -76,6 +90,88 @@
 }
 
 @layer components {
+  /**
+   * .highlight-mark — the yellow marker behind a word inside a headline.
+   *
+   * REPLACED `bg-brand-yellow px-3 py-0.5 box-decoration-clone` ON 7 OCT 2026.
+   * That pattern was used in 157 places across 34 files and overlapped the line
+   * above it everywhere a headline wrapped: in "Same playbook. / Outsized
+   * results." the block cut straight through the descender of the "y".
+   *
+   * The cause is not the padding — it is that an inline element's background
+   * box is the font's full content area (ascent + descent, ~1.15em), which is
+   * TALLER than these headlines' line-height. So the background always spilled
+   * into the neighbouring line, and the vertical padding made it worse.
+   *
+   * The fix is to paint the band with a background-image instead of a
+   * background-color, sized in `em`. Because the size and offset are relative
+   * to the font, the band scales correctly at every headline tier and can
+   * never exceed the line box. Values were tuned visually against the real
+   * type: the band clears cap-height with a little air, and descenders (the
+   * "p" and "g" of "compounding") hang below it the way a real marker behaves.
+   *
+   * Horizontal padding is in `em` for the same reason — at 64px and at 24px
+   * the ink around the word stays optically identical.
+   *
+   * ── THE NUMBERS ARE DERIVED, NOT EYEBALLED ─────────────────────────────
+   * First attempt used 0.86em @ 0.13em, tuned by eye against Inter. That was
+   * wrong: the display face is Plus Jakarta Sans, whose content area is
+   * 1.280em (asc 1.000 + desc 0.280) against Inter's 1.211em. At the tightest
+   * tier — display-stat, line-height 0.95, 21 usages — the band still
+   * overlapped the line above by 0.035em, and display-xl cleared by only
+   * 0.020em (~1px at 64px), which is not a margin worth trusting.
+   *
+   * ── AND THE SECOND ATTEMPT WAS ALSO WRONG ───────────────────────────────
+   * 0.74em @ 0.18em cleared the line above, which is what I had solved for —
+   * but I never required the band to REACH THE BASELINE. It stopped 0.080em
+   * above it, so the bottom of every highlighted word sat outside the yellow.
+   * Vikas: "the yellow patches are not covering the words properly."
+   * Fixing the overlap by shrinking the band is not fixing it.
+   *
+   * ── IT IS A HAND-DRAWN MARKER STROKE, AND IT COVERS THE WHOLE WORD ──────
+   * Two decisions from Vikas, 8 Oct 2026:
+   *   1. it should look like a highlighter pen, not a printed rectangle
+   *   2. it must cover the ENTIRE word — no "y" or "g" hanging out the bottom
+   *
+   * ── A CORRECTION TO AN EARLIER NOTE IN THIS FILE ────────────────────────
+   * I previously wrote that full coverage was "geometrically impossible" at
+   * the site's 1.02–1.05 leadings, because a band enclosing caps AND
+   * descenders needs ~1.10em and the line box is smaller than that. The maths
+   * was right; the conclusion was wrong. An inline background is allowed to
+   * extend past its line box — what matters is only whether it visually
+   * collides with the neighbouring line, and at these leadings it does not.
+   * I asserted it from arithmetic without rendering it. Rendered, it is fine.
+   *
+   * ── THE STROKE ──────────────────────────────────────────────────────────
+   * The band is an inline SVG with an irregular outline: wobbled top and
+   * bottom edges, rounded pen-down and pen-up ends. preserveAspectRatio is
+   * "none" so it stretches to whatever the word is — the wobble lengthens on a
+   * long phrase, which is what a real swipe does anyway.
+   *
+   * ── GEOMETRY ────────────────────────────────────────────────────────────
+   * Sized in `em` against the FONT, not the line box, so the stroke's
+   * relationship to the letters is identical at every tier and every leading.
+   *   position-y 0.15em  -> 0.12em of air above cap-height
+   *   size       1.16em  -> ends 0.03em BELOW the descender, so g/y/p/j are
+   *                         fully inside the ink
+   * Verified by rendering at 1.02 / 1.05 / 1.16, on light and dark, on first
+   * and second lines, with and without descenders.
+   *
+   * IF YOU CHANGE THE DISPLAY FONT, RE-CHECK BY EYE — not by arithmetic:
+   *   caps:  ascent - position-y >= capHeight            (capitals not clipped)
+   *   desc:  position-y + size  >= ascent + descent      (descenders covered)
+   *   then LOOK at a two-line heading at the tightest leading you ship.
+   */
+  .highlight-mark {
+    background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 60' preserveAspectRatio='none'%3E%3Cpath d='M6 15 C 72 8, 142 13, 206 7 C 250 4, 276 10, 294 9 C 299 20, 299 34, 296 45 C 248 51, 168 44, 98 50 C 58 53, 24 46, 4 49 C 1 36, 2 24, 6 15 Z' fill='%23FFD031'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-size: 100% 1.16em;
+    background-position: 0 0.15em;
+    padding: 0 0.22em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
   /* CTA — signature yellow + black */
   .btn-primary {
     @apply inline-flex items-center justify-center
@@ -181,4 +277,33 @@
       rgba(150, 155, 165, 0.1) 15px,
       rgba(150, 155, 165, 0.1) 16px
     );
+}
+
+/* ─────────────────────────────────────────────
+   Sticky article rail — stays locked while the
+   article column scrolls. When the rail is taller
+   than the viewport it scrolls internally rather
+   than sliding out of view.
+   ───────────────────────────────────────────── */
+
+.rail-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-rule) transparent;
+}
+
+.rail-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.rail-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.rail-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--color-rule);
+  border-radius: 999px;
+}
+
+.rail-scroll:hover::-webkit-scrollbar-thumb {
+  background-color: var(--color-ink-muted);
 }
