@@ -123,9 +123,12 @@ export function AnimatedHeadline({
     elements.push(renderWord(words[wi], wi));
   }
 
+  // Widen to ElementType: the intrinsic-element union is too complex for TS to check JSX against.
+  const HeadingTag = Tag as React.ElementType;
+
   return (
-    <Tag ref={ref as React.Ref<any>} className={className} aria-label={children}>
+    <HeadingTag ref={ref as React.Ref<any>} className={className} aria-label={children}>
       {elements}
-    </Tag>
+    </HeadingTag>
   );
 }

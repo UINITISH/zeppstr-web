@@ -1,7 +1,10 @@
 import Link from "next/link";
 import { GlobalNav } from "@/components/nav/GlobalNav";
 import { HeroPrimary } from "@/components/hero/HeroPrimary";
-import { FilterableWorkGrid } from "@/components/work/FilterableWorkGrid";
+import {
+  FilterableWorkGrid,
+  type CaseStudyListItem,
+} from "@/components/work/FilterableWorkGrid";
 import { ClientLogosWall } from "@/components/blocks/ClientLogosWall";
 import { ResultsStrip } from "@/components/blocks/ResultsStrip";
 import { ManifestoBlock } from "@/components/blocks/ManifestoBlock";
@@ -17,15 +20,6 @@ import {
 } from "@/sanity/lib/queries";
 import type { Solution, CaseStudy, Article, Industry } from "@/sanity/lib/types";
 
-type CaseStudyListItem = Pick<
-  CaseStudy,
-  "_id" | "clientName" | "slug" | "headlineMetric" | "headlineTimeframe" | "heroImage"
-> & {
-  industry?: Pick<Industry, "_id" | "name" | "slug">;
-  linkHref?: string;
-  country?: string;
-  screenshotSrc?: string;
-};
 
 // Static featured brands — render as Selected Work tiles even without
 // full case study pages. Mapped to the 6 canonical industries so they
@@ -34,7 +28,7 @@ const STATIC_FEATURED_CASES: CaseStudyListItem[] = [
   {
     _id: "static-prohance",
     clientName: "Prohance",
-    slug: { current: "prohance" },
+    slug: { _type: "slug", current: "prohance" },
     industry: { _id: "ind-saas", name: "SaaS / Tech", slug: { current: "saas" } },
     country: "India",
     linkHref: "/work",
@@ -43,7 +37,7 @@ const STATIC_FEATURED_CASES: CaseStudyListItem[] = [
   {
     _id: "static-21finance",
     clientName: "21 Finance",
-    slug: { current: "21-finance" },
+    slug: { _type: "slug", current: "21-finance" },
     industry: { _id: "ind-fintech", name: "Fintech", slug: { current: "fintech" } },
     country: "India",
     linkHref: "/work",
@@ -51,7 +45,7 @@ const STATIC_FEATURED_CASES: CaseStudyListItem[] = [
   {
     _id: "static-empuls",
     clientName: "Empuls",
-    slug: { current: "empuls" },
+    slug: { _type: "slug", current: "empuls" },
     industry: { _id: "ind-saas", name: "SaaS / Tech", slug: { current: "saas" } },
     country: "India",
     linkHref: "/work",
@@ -60,7 +54,7 @@ const STATIC_FEATURED_CASES: CaseStudyListItem[] = [
   {
     _id: "static-prestige",
     clientName: "Prestige Group",
-    slug: { current: "prestige-group" },
+    slug: { _type: "slug", current: "prestige-group" },
     industry: { _id: "ind-real-estate", name: "Real Estate", slug: { current: "real-estate" } },
     country: "India",
     linkHref: "/work",
@@ -69,7 +63,7 @@ const STATIC_FEATURED_CASES: CaseStudyListItem[] = [
   {
     _id: "static-aishwarya-interiors",
     clientName: "Aishwarya Interiors",
-    slug: { current: "aishwarya-interiors" },
+    slug: { _type: "slug", current: "aishwarya-interiors" },
     industry: { _id: "ind-real-estate", name: "Real Estate", slug: { current: "real-estate" } },
     country: "India",
     linkHref: "/work",
@@ -78,7 +72,7 @@ const STATIC_FEATURED_CASES: CaseStudyListItem[] = [
   {
     _id: "static-fixstars",
     clientName: "Fixstars",
-    slug: { current: "fixstars" },
+    slug: { _type: "slug", current: "fixstars" },
     industry: { _id: "ind-saas", name: "SaaS / Tech", slug: { current: "saas" } },
     country: "Tokyo, Japan",
     linkHref: "/work",
@@ -87,7 +81,7 @@ const STATIC_FEATURED_CASES: CaseStudyListItem[] = [
   {
     _id: "static-tristar-online",
     clientName: "Tristar Online",
-    slug: { current: "tristar-online" },
+    slug: { _type: "slug", current: "tristar-online" },
     industry: { _id: "ind-ecom", name: "E-commerce / D2C", slug: { current: "ecommerce" } },
     country: "Australia",
     linkHref: "/work",

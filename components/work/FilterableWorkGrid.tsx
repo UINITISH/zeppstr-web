@@ -7,10 +7,9 @@ import { cn } from "@/lib/cn";
 import { sanityImageProps } from "@/sanity/lib/image";
 import type { CaseStudy } from "@/sanity/lib/types";
 
-export type CaseStudyListItem = Pick<
-  CaseStudy,
-  "_id" | "clientName" | "slug" | "headlineMetric" | "headlineTimeframe" | "heroImage"
-> & {
+// Static featured brands have no case study metrics, so those fields are optional.
+export type CaseStudyListItem = Pick<CaseStudy, "_id" | "clientName" | "slug"> &
+  Partial<Pick<CaseStudy, "headlineMetric" | "headlineTimeframe" | "heroImage">> & {
   industry?: { _id: string; name: string; slug: { current: string } };
   /** Optional href override — used for static featured brands without a full case study page */
   linkHref?: string;
