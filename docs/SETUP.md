@@ -178,7 +178,7 @@ Variables you need:
 | `NEXT_PUBLIC_SANITY_PROJECT_ID` | Sanity CMS connection | Lead dev |
 | `NEXT_PUBLIC_SANITY_DATASET` | Always `production` | Hardcoded |
 | `SANITY_API_READ_TOKEN` | Server-side reads | Lead dev / 1Password |
-| `HUBSPOT_TOKEN` | Diagnostic form CRM sync | Lead dev / 1Password |
+| `HUBSPOT_TOKEN` | Lead sync to HubSpot portal 245927604 from every form (check with `npm run hubspot:check`) | Lead dev / 1Password |
 | `SENTRY_DSN` | Error tracking (optional in dev) | Lead dev |
 
 **Never share `.env.local` over chat or email.** Use a password manager.
