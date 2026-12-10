@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { applySchema } from "@/lib/schemas/apply";
 import { sendEmail, emailTemplate, PRIMARY_INBOX } from "@/lib/email";
+import { syncLead, splitName, cleanWebsite, escapeHtml } from "@/lib/hubspot";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -34,6 +35,29 @@ export async function POST(request: Request) {
   if (data.website_hp && data.website_hp.length > 0) {
     return NextResponse.json({ ok: true, stub: true });
   }
+
+  const hubspot = await syncLead(
+    "apply",
+    {
+      email: data.businessEmail,
+      ...splitName(data.fullName),
+      company: data.companyName,
+      website: cleanWebsite(data.companyWebsite),
+      lifecyclestage: "lead",
+    },
+    [
+      "<strong>Strategic Diagnostic application</strong>",
+      `<strong>Role:</strong> ${escapeHtml(data.role)}`,
+      `<strong>Industry:</strong> ${escapeHtml(data.industry)}`,
+      `<strong>Annual revenue:</strong> ${escapeHtml(data.annualRevenue)}`,
+      `<strong>Monthly spend:</strong> ${escapeHtml(data.monthlySpend)}`,
+      `<strong>Interested in:</strong> ${escapeHtml(data.solutionsOfInterest.join(", "))}`,
+      `<strong>Heard from:</strong> ${escapeHtml(data.heardFrom)}${data.referralName ? ` (${escapeHtml(data.referralName)})` : ""}`,
+      `<strong>Desired outcome:</strong><br>${escapeHtml(data.desiredOutcome).replace(/\n/g, "<br>")}`,
+      data.additionalContext ? `<strong>Additional context:</strong><br>${escapeHtml(data.additionalContext).replace(/\n/g, "<br>")}` : "",
+      `<em>Submitted ${new Date().toISOString()} via /apply</em>`,
+    ].filter(Boolean).join("<br><br>")
+  );
 
   const html = emailTemplate({
     title: "New Strategic Diagnostic application",
@@ -69,7 +93,8 @@ export async function POST(request: Request) {
     replyTo: data.businessEmail,
   });
 
-  if (!result.ok) {
+  // Only fail the visitor if the lead was captured nowhere.
+  if (!result.ok && !hubspot.ok) {
     return NextResponse.json(
       {
         ok: false,

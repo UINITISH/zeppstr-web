@@ -1,4 +1,8 @@
 import { NextResponse } from "next/server";
+import { syncLead, splitName, cleanWebsite, escapeHtml } from "@/lib/hubspot";
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
 
 /**
  * /api/diagnostic-intake
@@ -10,11 +14,8 @@ import { NextResponse } from "next/server";
  *   3. Always logs to console as a fallback so leads aren't lost in dev
  *      or if HubSpot is misconfigured
  *
- * Required env vars (optional — falls back to log-only if missing):
- *   HUBSPOT_TOKEN — Private App access token with scopes:
- *     crm.objects.contacts.write
- *     crm.objects.notes.write
- *     crm.associations.write
+ * Required env vars (falls back to log-only if missing):
+ *   HUBSPOT_TOKEN — Private App token for portal 245927604 (see lib/hubspot.ts)
  */
 
 interface IntakePayload {
@@ -47,7 +48,18 @@ const TIMELINE_LABELS: Record<string, string> = {
   exploring: "Just exploring",
 };
 
-function formatNoteBody(d: IntakePayload): string {
+function formatNoteBody(raw: IntakePayload): string {
+  const e = escapeHtml;
+  const d = {
+    ...raw,
+    annualRevenue: e(raw.annualRevenue),
+    marketingBudget: e(raw.marketingBudget ?? ""),
+    industry: e(raw.industry ?? ""),
+    channels: (raw.channels ?? []).map(e),
+    constraints: raw.constraints.map(e),
+    desiredOutcome: e(raw.desiredOutcome ?? ""),
+    startTimeline: e(raw.startTimeline ?? ""),
+  };
   return [
     "<strong>Diagnostic Intake — Preliminary Submission</strong>",
     "",
@@ -65,112 +77,6 @@ function formatNoteBody(d: IntakePayload): string {
     "",
     `<em>Submitted ${new Date().toISOString()} via /book-consultation</em>`,
   ].join("<br>");
-}
-
-async function pushToHubSpot(d: IntakePayload, token: string): Promise<void> {
-  const [firstName, ...restName] = d.fullName.trim().split(/\s+/);
-  const lastName = restName.join(" ") || "—";
-
-  // Strip protocol from website for cleaner HubSpot record
-  const cleanWebsite = d.website
-    ? d.website.replace(/^https?:\/\//i, "").replace(/\/$/, "")
-    : undefined;
-
-  const baseHeaders = {
-    Authorization: `Bearer ${token}`,
-    "Content-Type": "application/json",
-  };
-
-  // ─── Step 1: Create or update contact ─────────────────────────────
-  const properties: Record<string, string> = {
-    email: d.email,
-    firstname: firstName,
-    lastname: lastName,
-    company: d.company,
-    lifecyclestage: "lead",
-  };
-  if (cleanWebsite) properties.website = cleanWebsite;
-
-  let contactId: string | null = null;
-
-  const createRes = await fetch(
-    "https://api.hubapi.com/crm/v3/objects/contacts",
-    {
-      method: "POST",
-      headers: baseHeaders,
-      body: JSON.stringify({ properties }),
-    }
-  );
-
-  if (createRes.ok) {
-    const created = await createRes.json();
-    contactId = created.id;
-  } else if (createRes.status === 409) {
-    // Conflict — contact already exists. Look up by email then update.
-    const lookupRes = await fetch(
-      `https://api.hubapi.com/crm/v3/objects/contacts/${encodeURIComponent(d.email)}?idProperty=email`,
-      { headers: baseHeaders }
-    );
-    if (lookupRes.ok) {
-      const existing = await lookupRes.json();
-      contactId = existing.id;
-      // PATCH the contact with any updated fields (latest company, name, etc.)
-      await fetch(
-        `https://api.hubapi.com/crm/v3/objects/contacts/${contactId}`,
-        {
-          method: "PATCH",
-          headers: baseHeaders,
-          body: JSON.stringify({ properties }),
-        }
-      );
-    }
-  } else {
-    const errText = await createRes.text();
-    throw new Error(`HubSpot contact create failed (${createRes.status}): ${errText}`);
-  }
-
-  if (!contactId) {
-    throw new Error("Could not resolve HubSpot contact ID");
-  }
-
-  // ─── Step 2: Create a Note with the full intake transcript ────────
-  const noteRes = await fetch("https://api.hubapi.com/crm/v3/objects/notes", {
-    method: "POST",
-    headers: baseHeaders,
-    body: JSON.stringify({
-      properties: {
-        hs_timestamp: Date.now().toString(),
-        hs_note_body: formatNoteBody(d),
-      },
-    }),
-  });
-
-  if (!noteRes.ok) {
-    const errText = await noteRes.text();
-    throw new Error(`HubSpot note create failed (${noteRes.status}): ${errText}`);
-  }
-
-  const note = await noteRes.json();
-  const noteId: string = note.id;
-
-  // ─── Step 3: Associate the note with the contact ──────────────────
-  // Association type 202 = note → contact (HubSpot defined)
-  const assocRes = await fetch(
-    `https://api.hubapi.com/crm/v4/objects/notes/${noteId}/associations/contacts/${contactId}`,
-    {
-      method: "PUT",
-      headers: baseHeaders,
-      body: JSON.stringify([
-        { associationCategory: "HUBSPOT_DEFINED", associationTypeId: 202 },
-      ]),
-    }
-  );
-
-  if (!assocRes.ok) {
-    const errText = await assocRes.text();
-    // Don't throw — contact + note exist, association is best-effort
-    console.warn(`HubSpot association failed (${assocRes.status}): ${errText}`);
-  }
 }
 
 export async function POST(req: Request) {
@@ -207,20 +113,17 @@ export async function POST(req: Request) {
       timeline: data.startTimeline,
     });
 
-    const hsToken = process.env.HUBSPOT_TOKEN;
-    if (hsToken) {
-      try {
-        await pushToHubSpot(data, hsToken);
-        console.log(`[diagnostic-intake] pushed to HubSpot: ${data.email}`);
-      } catch (err) {
-        // Log the failure but still return success to the user — the lead is in console logs
-        console.error("[diagnostic-intake] HubSpot push failed:", err);
-      }
-    } else {
-      console.warn(
-        "[diagnostic-intake] HUBSPOT_TOKEN not set — submission logged only"
-      );
-    }
+    await syncLead(
+      "diagnostic-intake",
+      {
+        email: data.email,
+        ...splitName(data.fullName),
+        company: data.company,
+        website: cleanWebsite(data.website),
+        lifecyclestage: "lead",
+      },
+      formatNoteBody(data)
+    );
 
     return NextResponse.json({ ok: true });
   } catch (err) {

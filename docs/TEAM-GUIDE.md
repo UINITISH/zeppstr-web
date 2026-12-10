@@ -381,7 +381,7 @@ Copy `.env.example` to `.env.local` and fill in values. Ask Nitish or the lead d
 | `NEXT_PUBLIC_SANITY_DATASET` | Defaults to `production` | Yes |
 | `SANITY_API_READ_TOKEN` | Server-side Sanity reads | Yes |
 | `SANITY_API_WRITE_TOKEN` | Only for seed scripts | Local only |
-| `HUBSPOT_TOKEN` | CRM sync from diagnostic form | Yes |
+| `HUBSPOT_TOKEN` | CRM sync from every form (portal 245927604) | Yes |
 | `NEXT_PUBLIC_VERCEL_URL` | Auto-set by Vercel | Auto |
 | `SENTRY_DSN` | Error tracking | Recommended |
 

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { newsletterSchema } from "@/lib/schemas/contact";
 import { sendEmail, emailTemplate, PRIMARY_INBOX } from "@/lib/email";
+import { syncLead } from "@/lib/hubspot";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -39,6 +40,11 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: true, stub: true });
   }
 
+  const hubspot = await syncLead("newsletter", {
+    email,
+    lifecyclestage: "subscriber",
+  });
+
   const html = emailTemplate({
     title: "New subscriber to The Brief",
     rows: [
@@ -54,7 +60,8 @@ export async function POST(request: Request) {
     html,
   });
 
-  if (!result.ok) {
+  // Only fail the visitor if the lead was captured nowhere.
+  if (!result.ok && !hubspot.ok) {
     return NextResponse.json(
       { ok: false, message: "Subscription failed. Please try again." },
       { status: 500 }
