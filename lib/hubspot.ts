@@ -1,3 +1,5 @@
+import * as Sentry from "@sentry/nextjs";
+
 /**
  * HubSpot lead sync — every website form writes through here (25 Nov 2026).
  *
@@ -8,7 +10,7 @@
  * One contact per person, one note per submission — so a returning visitor's
  * history stacks up on a single record instead of creating duplicates.
  *
- * SETUP (one time, in HubSpot portal 245883344):
+ * SETUP (one time, in HubSpot portal 245927604 — Zeppstr Growth Media):
  *   Settings → Integrations → Service Keys → create a key
  *   (Service Keys replaced private apps; new private apps can no longer be
  *   created since late Sep/Oct 2026. Both work the same way here: Bearer token.)
@@ -16,6 +18,9 @@
  *   (notes are written through the contacts scopes)
  *   Copy the key into Vercel → zeppstr-web → Settings →
  *   Environment Variables as HUBSPOT_TOKEN, for Production AND Preview.
+ *   A key only works in the portal it was made in. Confirm it with:
+ *     HUBSPOT_TOKEN=... npm run hubspot:check            (portal + scopes)
+ *     HUBSPOT_TOKEN=... npm run hubspot:check -- <url>   (+ every form)
  *
  * Lifecycle stage and lead status are set only when the contact is CREATED.
  * Overwriting them on an existing record could move a customer back to "lead",
@@ -23,6 +28,9 @@
  */
 
 const API = "https://api.hubapi.com";
+
+/** The portal leads must land in. Used by scripts/hubspot-check.ts. */
+export const EXPECTED_PORTAL_ID = 245927604;
 
 export interface LeadInput {
   email: string;
@@ -44,7 +52,7 @@ export function hubspotConfigured(): boolean {
 }
 
 function escapeHtml(s: string): string {
-  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
 function splitName(name?: string): { firstname?: string; lastname?: string } {
@@ -126,25 +134,27 @@ export async function pushLeadToHubSpot(lead: LeadInput): Promise<{ contactId: s
     `<em>Submitted ${new Date().toISOString()}</em>`,
   ].filter((l) => l !== null);
 
+  // 3. Note created already attached to the contact, in one call
+  //    (association type 202 is HubSpot-defined note→contact). One call means
+  //    no orphan notes if the second request of a two-step flow fails.
   const noteRes = await hs("/crm/v3/objects/notes", token, {
     method: "POST",
     body: JSON.stringify({
       properties: { hs_timestamp: Date.now().toString(), hs_note_body: lines.join("<br>") },
+      associations: [
+        {
+          to: { id: contactId },
+          types: [{ associationCategory: "HUBSPOT_DEFINED", associationTypeId: 202 }],
+        },
+      ],
     }),
   });
   if (!noteRes.ok) {
-    // Contact exists; losing the note loses the detail, so surface it in logs.
-    console.error(`[hubspot] note create failed (${noteRes.status}): ${await noteRes.text()}`);
-    return { contactId, created };
+    // Contact exists; losing the note loses the detail, so surface it.
+    const msg = `[hubspot] note create failed (${noteRes.status}): ${await noteRes.text()}`;
+    console.error(msg);
+    Sentry.captureMessage(msg, { level: "error", tags: { hubspot_source: lead.source } });
   }
-  const noteId: string = (await noteRes.json()).id;
-
-  // 3. Note → contact (association type 202 is HubSpot-defined note→contact).
-  const assoc = await hs(`/crm/v4/objects/notes/${noteId}/associations/contacts/${contactId}`, token, {
-    method: "PUT",
-    body: JSON.stringify([{ associationCategory: "HUBSPOT_DEFINED", associationTypeId: 202 }]),
-  });
-  if (!assoc.ok) console.warn(`[hubspot] note association failed (${assoc.status}): ${await assoc.text()}`);
 
   return { contactId, created };
 }

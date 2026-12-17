@@ -15,6 +15,7 @@
     "sanity:deploy": "sanity deploy",
     "seed": "tsx scripts/seed/seed.ts",
     "seed:check": "tsx scripts/seed/check.ts",
+    "hubspot:check": "tsx scripts/hubspot-check.ts",
     "seed:projects": "tsx scripts/seed/seed-client-projects.ts",
     "seed:prune": "tsx scripts/seed/prune-articles.ts",
     "insights:apply": "npm run seed && npm run seed:prune -- --apply && npx tsx scripts/seed/verify-articles.ts",

@@ -1,5 +1,6 @@
 import { pushLeadToHubSpot, hubspotConfigured, type LeadInput } from "@/lib/hubspot";
 import { sendEmail, PRIMARY_INBOX } from "@/lib/email";
+import * as Sentry from "@sentry/nextjs";
 
 /**
  * deliverLead — the single path every website form uses (25 Nov 2026).
@@ -38,9 +39,12 @@ export async function deliverLead(
     } catch (err) {
       hubspot = "failed";
       console.error("[lead] HubSpot push failed:", err);
+      Sentry.captureException(err, { tags: { hubspot_source: lead.source } });
     }
   } else {
-    console.warn("[lead] HUBSPOT_TOKEN not set — lead not in CRM");
+    const msg = `[lead] HUBSPOT_TOKEN not set — ${lead.source} lead not in CRM`;
+    console.warn(msg);
+    if (process.env.VERCEL_ENV === "production") Sentry.captureMessage(msg, "error");
   }
 
   let email: DeliverResult["email"] = "not-configured";
@@ -49,5 +53,14 @@ export async function deliverLead(
     email = r.stub ? "not-configured" : r.ok ? "ok" : "failed";
   }
 
-  return { delivered: hubspot === "ok" || email === "ok", hubspot, email };
+  const delivered = hubspot === "ok" || email === "ok";
+  if (!delivered) {
+    // Neither HubSpot nor email took it: the visitor sees an error, and the
+    // lead survives only in the runtime log above. Make that impossible to miss.
+    Sentry.captureMessage(`[lead] NOT DELIVERED — ${lead.source} (${lead.email})`, {
+      level: "fatal",
+      tags: { hubspot_source: lead.source, hubspot, email },
+    });
+  }
+  return { delivered, hubspot, email };
 }
