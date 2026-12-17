@@ -13,6 +13,12 @@ session does not undo them. Owner: Nitish Kumar (Founder), nitish@zeppstr.com.
   `https://zeppstr-web-git-<branch>-uinitishs-projects.vercel.app`
   (Vercel login required). zeppstr.com is not yet connected to this project.
 - **Run locally:** `npm install`, then `npm run dev` (port 3100).
+- **Fonts are self-hosted** in `app/fonts` via `next/font/local` (17 Dec):
+  `next/font/google` broke every Vercel build when Google changed its font
+  URLs. Don't switch back to `next/font/google`.
+- **Other branches:** PR #2 `fix/hubspot-lead-sync` (off old `main`) was
+  ported onto this branch, not merged; don't merge it, it conflicts. PR #1
+  (Vikas, `add-brand-guidelines`) is already inside this branch.
 
 ## Brand rules
 - Brand green `#0F3D2E` (`ink.headline` / `brand.blue` / `brand.green` in
@@ -60,6 +66,8 @@ session does not undo them. Owner: Nitish Kumar (Founder), nitish@zeppstr.com.
    `HUBSPOT_TOKEN not set`. The key (a HubSpot *Service Key* with
    `crm.objects.contacts.read/write`, portal 245927604) must exist in Vercel
    env vars for Preview AND Production. Verify, redeploy, test once.
+   `HUBSPOT_TOKEN=... npm run hubspot:check` confirms the key's portal;
+   add a deployment URL to test every form. Failures report to Sentry.
 2. **Email backup not set up:** `RESEND_API_KEY`, `ZEPPSTR_FROM_EMAIL` (a
    verified zeppstr.com sender).
 3. **Brand-led home page** is at `/preview/home-brand` (not live). Hero still
