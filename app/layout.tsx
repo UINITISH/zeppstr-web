@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Plus_Jakarta_Sans, Inter, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { Analytics } from "@/lib/analytics/Analytics";
 import { WhatsAppButton } from "@/components/utility/WhatsAppButton";
 import { LiveChat } from "@/components/utility/LiveChat";
@@ -12,24 +12,32 @@ import { envOr } from "@/lib/env";
  * Plus Jakarta Sans for display.
  * Weight 200 (extra-light) is the brand-defining hero weight.
  * Inter for body. JetBrains Mono for data callouts.
+ *
+ * Self-hosted (app/fonts, Latin subset, from Fontsource, OFL licence) rather
+ * than next/font/google: on 17 Dec 2026 Google Fonts started returning font
+ * URLs Next 14's loader can't parse, which broke every Vercel build. Local
+ * files also remove the build's dependency on reaching Google at all.
+ * Jakarta and Inter are variable fonts, so every weight is in one file.
  */
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["200", "300", "400", "500", "600", "700"],
+const jakarta = localFont({
+  src: "./fonts/plus-jakarta-sans-latin-wght-normal.woff2",
+  weight: "200 800",
   variable: "--font-display",
   display: "swap",
 });
 
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+const inter = localFont({
+  src: "./fonts/inter-latin-wght-normal.woff2",
+  weight: "100 900",
   variable: "--font-body",
   display: "swap",
 });
 
-const mono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
+const mono = localFont({
+  src: [
+    { path: "./fonts/jetbrains-mono-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/jetbrains-mono-latin-500-normal.woff2", weight: "500", style: "normal" },
+  ],
   variable: "--font-mono",
   display: "swap",
 });
