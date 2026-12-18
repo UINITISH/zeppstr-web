@@ -2,6 +2,8 @@ import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo/meta";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { serviceLd, faqLd, breadcrumbLd } from "@/lib/seo/jsonld";
 import { GlobalNav } from "@/components/nav/GlobalNav";
 import { Footer } from "@/components/nav/Footer";
 import { GridOverlay } from "@/components/blocks/GridOverlay";
@@ -294,6 +296,18 @@ export default function OrganicSocialPage() {
   return (
     <>
       <GlobalNav />
+      <JsonLd
+        data={[
+          serviceLd({ name: "Organic Social", description: "Posts decay. Formats compound. We build organic social as a format library and editorial rhythm \u2014 not a content treadmill measured in posts-per-week.", url: "/solutions/brand-engagement-lifecycle/organic-social" }),
+          faqLd(FAQS),
+          breadcrumbLd([
+            { name: "Home", url: "/" },
+            { name: "Solutions", url: "/solutions" },
+            { name: "Brand & Engagement", url: "/solutions/brand-engagement-lifecycle" },
+            { name: "Organic Social", url: "/solutions/brand-engagement-lifecycle/organic-social" },
+          ]),
+        ]}
+      />
       <main className="relative">
         <GridOverlay />
 

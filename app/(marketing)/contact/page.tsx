@@ -86,7 +86,7 @@ const CONTACT_PATHS = [
 const SOCIAL_LINKS = [
   {
     label: "LinkedIn",
-    href: "https://www.linkedin.com/company/zeppstr-growth-media/",
+    href: "https://www.linkedin.com/company/zeppstr/",
   },
   { label: "Instagram", href: "https://www.instagram.com/zeppstr/" },
   { label: "YouTube", href: "https://www.youtube.com/@zeppstr" },

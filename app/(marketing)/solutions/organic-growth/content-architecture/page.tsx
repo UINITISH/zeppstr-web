@@ -2,6 +2,8 @@ import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo/meta";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { serviceLd, faqLd, breadcrumbLd } from "@/lib/seo/jsonld";
 import { GlobalNav } from "@/components/nav/GlobalNav";
 import { Footer } from "@/components/nav/Footer";
 import { GridOverlay } from "@/components/blocks/GridOverlay";
@@ -288,6 +290,18 @@ export default function ContentArchitecturePage() {
   return (
     <>
       <GlobalNav />
+      <JsonLd
+        data={[
+          serviceLd({ name: "Content Architecture", description: "Stop publishing articles. Start owning topic territories. We build topic clusters \u2014 pillar pages, supporting articles, and the internal-link graph between them \u2014 so content compounds instead of accumulating.", url: "/solutions/organic-growth/content-architecture" }),
+          faqLd(FAQS),
+          breadcrumbLd([
+            { name: "Home", url: "/" },
+            { name: "Solutions", url: "/solutions" },
+            { name: "Organic Growth", url: "/solutions/organic-growth" },
+            { name: "Content Architecture", url: "/solutions/organic-growth/content-architecture" },
+          ]),
+        ]}
+      />
       <main className="relative">
         <GridOverlay />
 

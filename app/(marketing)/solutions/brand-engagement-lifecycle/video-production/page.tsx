@@ -2,6 +2,8 @@ import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo/meta";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { serviceLd, faqLd, breadcrumbLd } from "@/lib/seo/jsonld";
 import { GlobalNav } from "@/components/nav/GlobalNav";
 import { Footer } from "@/components/nav/Footer";
 import { GridOverlay } from "@/components/blocks/GridOverlay";
@@ -268,6 +270,18 @@ export default function VideoProductionPage() {
   return (
     <>
       <GlobalNav />
+      <JsonLd
+        data={[
+          serviceLd({ name: "Video Production", description: "Stop shooting films. Start running a production line. One shoot day, sixteen deployable assets, ninety days of supply \u2014 and the rights stay with you.", url: "/solutions/brand-engagement-lifecycle/video-production" }),
+          faqLd(FAQS),
+          breadcrumbLd([
+            { name: "Home", url: "/" },
+            { name: "Solutions", url: "/solutions" },
+            { name: "Brand & Engagement", url: "/solutions/brand-engagement-lifecycle" },
+            { name: "Video Production", url: "/solutions/brand-engagement-lifecycle/video-production" },
+          ]),
+        ]}
+      />
       <main className="relative">
         <GridOverlay />
 

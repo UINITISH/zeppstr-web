@@ -2,6 +2,8 @@ import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo/meta";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { serviceLd, faqLd, breadcrumbLd } from "@/lib/seo/jsonld";
 import { GlobalNav } from "@/components/nav/GlobalNav";
 import { Footer } from "@/components/nav/Footer";
 import { GridOverlay } from "@/components/blocks/GridOverlay";
@@ -335,6 +337,18 @@ export default function PaidSocialPage() {
   return (
     <>
       <GlobalNav />
+      <JsonLd
+        data={[
+          serviceLd({ name: "Paid Social", description: "Most paid social fails on creative, not targeting. We run paid social as a creative production line \u2014 native, tested at volume, killed fast, winners doubled.", url: "/solutions/performance-media/paid-social" }),
+          faqLd(FAQS),
+          breadcrumbLd([
+            { name: "Home", url: "/" },
+            { name: "Solutions", url: "/solutions" },
+            { name: "Performance Media", url: "/solutions/performance-media" },
+            { name: "Paid Social", url: "/solutions/performance-media/paid-social" },
+          ]),
+        ]}
+      />
       <main className="relative">
         <GridOverlay />
 

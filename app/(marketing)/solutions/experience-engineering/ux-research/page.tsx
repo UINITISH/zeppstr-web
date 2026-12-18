@@ -2,6 +2,8 @@ import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo/meta";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { serviceLd, faqLd, breadcrumbLd } from "@/lib/seo/jsonld";
 import { GlobalNav } from "@/components/nav/GlobalNav";
 import { Footer } from "@/components/nav/Footer";
 import { GridOverlay } from "@/components/blocks/GridOverlay";
@@ -285,6 +287,18 @@ export default function UXResearchPage() {
   return (
     <>
       <GlobalNav />
+      <JsonLd
+        data={[
+          serviceLd({ name: "UX Research", description: "Stop asking users. Start watching them. We run continuous discovery as decision infrastructure \u2014 every product, design, and marketing call backed by behaviour, not opinion.", url: "/solutions/experience-engineering/ux-research" }),
+          faqLd(FAQS),
+          breadcrumbLd([
+            { name: "Home", url: "/" },
+            { name: "Solutions", url: "/solutions" },
+            { name: "Experience & Engineering", url: "/solutions/experience-engineering" },
+            { name: "UX Research", url: "/solutions/experience-engineering/ux-research" },
+          ]),
+        ]}
+      />
       <main className="relative">
         <GridOverlay />
 

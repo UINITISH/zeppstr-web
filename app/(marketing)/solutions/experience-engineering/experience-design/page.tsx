@@ -2,6 +2,8 @@ import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo/meta";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { serviceLd, faqLd, breadcrumbLd } from "@/lib/seo/jsonld";
 import { GlobalNav } from "@/components/nav/GlobalNav";
 import { Footer } from "@/components/nav/Footer";
 import { GridOverlay } from "@/components/blocks/GridOverlay";
@@ -291,6 +293,18 @@ export default function ExperienceDesignPage() {
   return (
     <>
       <GlobalNav />
+      <JsonLd
+        data={[
+          serviceLd({ name: "Experience Design", description: "Design isn\u2019t decoration. It\u2019s decision architecture. We build experience systems that reduce hesitation \u2014 for product, marketing, and sales surfaces alike.", url: "/solutions/experience-engineering/experience-design" }),
+          faqLd(FAQS),
+          breadcrumbLd([
+            { name: "Home", url: "/" },
+            { name: "Solutions", url: "/solutions" },
+            { name: "Experience & Engineering", url: "/solutions/experience-engineering" },
+            { name: "Experience Design", url: "/solutions/experience-engineering/experience-design" },
+          ]),
+        ]}
+      />
       <main className="relative">
         <GridOverlay />
 

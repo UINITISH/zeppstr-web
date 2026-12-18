@@ -2,6 +2,8 @@ import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo/meta";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { serviceLd, faqLd, breadcrumbLd } from "@/lib/seo/jsonld";
 import { GlobalNav } from "@/components/nav/GlobalNav";
 import { Footer } from "@/components/nav/Footer";
 import { GridOverlay } from "@/components/blocks/GridOverlay";
@@ -346,6 +348,18 @@ export default function DemandGenerationPage() {
   return (
     <>
       <GlobalNav />
+      <JsonLd
+        data={[
+          serviceLd({ name: "Demand Generation", description: "Stop capturing demand. Create it. Two-funnel demand programs \u2014 creation (the 95% that compounds) and capture (the 5% that converts) \u2014 operated as one system.", url: "/solutions/performance-media/demand-generation" }),
+          faqLd(FAQS),
+          breadcrumbLd([
+            { name: "Home", url: "/" },
+            { name: "Solutions", url: "/solutions" },
+            { name: "Performance Media", url: "/solutions/performance-media" },
+            { name: "Demand Generation", url: "/solutions/performance-media/demand-generation" },
+          ]),
+        ]}
+      />
       <main className="relative">
         <GridOverlay />
 

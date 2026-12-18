@@ -83,11 +83,12 @@ export function organizationLd() {
     /**
      * `sameAs` must list profiles that actually resolve.
      *
-     * The LinkedIn slug was /company/zeppstr, which 404s. Replaced with the
-     * standard slug for "Zeppstr Growth Media" — verify once before launch.
+     * LinkedIn: /company/zeppstr/ is the real page (checked 19 Dec 2026 —
+     * "Zeppstr Growth Media, Marketing Services, Bangalore").
+     * /company/zeppstr-growth-media/ does NOT exist; don't switch back.
      */
     sameAs: [
-      "https://www.linkedin.com/company/zeppstr-growth-media/",
+      "https://www.linkedin.com/company/zeppstr/",
       "https://www.youtube.com/@zeppstr",
       "https://www.instagram.com/zeppstr/",
       "https://www.facebook.com/people/Zeppstr/100092439014712/",

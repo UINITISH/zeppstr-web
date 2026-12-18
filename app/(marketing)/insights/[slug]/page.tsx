@@ -3,6 +3,8 @@ import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo/meta";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { articleLd, breadcrumbLd } from "@/lib/seo/jsonld";
 import { GlobalNav } from "@/components/nav/GlobalNav";
 import { Footer } from "@/components/nav/Footer";
 import { PortableText } from "@/components/article/PortableText";
@@ -141,6 +143,24 @@ export default async function ArticlePage({
     <>
       <ReadingProgress />
       <GlobalNav />
+      <JsonLd
+        data={[
+          articleLd({
+            title: article.title,
+            slug: article.slug.current,
+            excerpt: article.excerpt,
+            publishedAt: article.publishedAt,
+            authorName: article.author,
+            heroImageUrl: uploaded?.src,
+            category: categoryLabel,
+          }),
+          breadcrumbLd([
+            { name: "Home", url: "/" },
+            { name: "Insights", url: "/insights" },
+            { name: article.title, url: `/insights/${article.slug.current}` },
+          ]),
+        ]}
+      />
       <main>
         {/* ── Header ─────────────────────────────── */}
         <header className="container-layout pt-12 md:pt-16 pb-10">

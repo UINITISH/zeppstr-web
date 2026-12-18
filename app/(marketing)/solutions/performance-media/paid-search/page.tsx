@@ -2,6 +2,8 @@ import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo/meta";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { serviceLd, faqLd, breadcrumbLd } from "@/lib/seo/jsonld";
 import { GlobalNav } from "@/components/nav/GlobalNav";
 import { Footer } from "@/components/nav/Footer";
 import { GridOverlay } from "@/components/blocks/GridOverlay";
@@ -349,6 +351,18 @@ export default function PaidSearchPage() {
   return (
     <>
       <GlobalNav />
+      <JsonLd
+        data={[
+          serviceLd({ name: "Paid Search", description: "Stop bidding on keywords. Start buying intent. Paid search built as a portfolio \u2014 Brand, Non-brand, Conquest, Long-tail, Remarketing \u2014 optimised for revenue, not position.", url: "/solutions/performance-media/paid-search" }),
+          faqLd(FAQS),
+          breadcrumbLd([
+            { name: "Home", url: "/" },
+            { name: "Solutions", url: "/solutions" },
+            { name: "Performance Media", url: "/solutions/performance-media" },
+            { name: "Paid Search", url: "/solutions/performance-media/paid-search" },
+          ]),
+        ]}
+      />
       <main className="relative">
         <GridOverlay />
 

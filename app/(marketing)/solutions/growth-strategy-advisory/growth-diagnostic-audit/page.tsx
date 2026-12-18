@@ -2,6 +2,8 @@ import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo/meta";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { serviceLd, faqLd, breadcrumbLd } from "@/lib/seo/jsonld";
 import { GlobalNav } from "@/components/nav/GlobalNav";
 import { Footer } from "@/components/nav/Footer";
 import { GridOverlay } from "@/components/blocks/GridOverlay";
@@ -292,6 +294,18 @@ export default function GrowthDiagnosticAuditPage() {
   return (
     <>
       <GlobalNav />
+      <JsonLd
+        data={[
+          serviceLd({ name: "Growth Diagnostic & Audit", description: "Most marketing problems are diagnosis problems. A written growth diagnostic, six weeks end-to-end, readable in thirty minutes, actionable on Monday morning. Refundable if we\u2019re wrong.", url: "/solutions/growth-strategy-advisory/growth-diagnostic-audit" }),
+          faqLd(FAQS),
+          breadcrumbLd([
+            { name: "Home", url: "/" },
+            { name: "Solutions", url: "/solutions" },
+            { name: "Growth Strategy & Advisory", url: "/solutions/growth-strategy-advisory" },
+            { name: "Growth Diagnostic & Audit", url: "/solutions/growth-strategy-advisory/growth-diagnostic-audit" },
+          ]),
+        ]}
+      />
       <main className="relative">
         <GridOverlay />
 

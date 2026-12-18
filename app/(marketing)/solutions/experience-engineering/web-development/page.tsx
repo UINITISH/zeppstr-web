@@ -2,6 +2,8 @@ import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo/meta";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { serviceLd, faqLd, breadcrumbLd } from "@/lib/seo/jsonld";
 import { GlobalNav } from "@/components/nav/GlobalNav";
 import { Footer } from "@/components/nav/Footer";
 import { GridOverlay } from "@/components/blocks/GridOverlay";
@@ -296,6 +298,18 @@ export default function WebDevelopmentPage() {
   return (
     <>
       <GlobalNav />
+      <JsonLd
+        data={[
+          serviceLd({ name: "Web Development", description: "Most websites are debt. We ship infrastructure. Sites that hit 95+ Lighthouse, ship features in days not quarters, and compound with every campaign downstream.", url: "/solutions/experience-engineering/web-development" }),
+          faqLd(FAQS),
+          breadcrumbLd([
+            { name: "Home", url: "/" },
+            { name: "Solutions", url: "/solutions" },
+            { name: "Experience & Engineering", url: "/solutions/experience-engineering" },
+            { name: "Web Development", url: "/solutions/experience-engineering/web-development" },
+          ]),
+        ]}
+      />
       <main className="relative">
         <GridOverlay />
 

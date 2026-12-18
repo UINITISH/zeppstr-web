@@ -2,6 +2,8 @@ import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo/meta";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { serviceLd, faqLd, breadcrumbLd } from "@/lib/seo/jsonld";
 import { GlobalNav } from "@/components/nav/GlobalNav";
 import { Footer } from "@/components/nav/Footer";
 import { GridOverlay } from "@/components/blocks/GridOverlay";
@@ -264,6 +266,18 @@ export default function LifecycleEmailPage() {
   return (
     <>
       <GlobalNav />
+      <JsonLd
+        data={[
+          serviceLd({ name: "Lifecycle & Email Marketing", description: "Email is the only channel you own. Treat it like one. We build lifecycle as a state machine \u2014 automated flows for every meaningful customer state, measured against revenue, not open rates.", url: "/solutions/brand-engagement-lifecycle/lifecycle-email" }),
+          faqLd(FAQS),
+          breadcrumbLd([
+            { name: "Home", url: "/" },
+            { name: "Solutions", url: "/solutions" },
+            { name: "Brand & Engagement", url: "/solutions/brand-engagement-lifecycle" },
+            { name: "Lifecycle & Email Marketing", url: "/solutions/brand-engagement-lifecycle/lifecycle-email" },
+          ]),
+        ]}
+      />
       <main className="relative">
         <GridOverlay />
 

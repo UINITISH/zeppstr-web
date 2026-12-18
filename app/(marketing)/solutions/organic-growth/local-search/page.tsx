@@ -2,6 +2,8 @@ import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo/meta";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { serviceLd, faqLd, breadcrumbLd } from "@/lib/seo/jsonld";
 import { GlobalNav } from "@/components/nav/GlobalNav";
 import { Footer } from "@/components/nav/Footer";
 import { GridOverlay } from "@/components/blocks/GridOverlay";
@@ -357,6 +359,18 @@ export default function LocalSearchPage() {
   return (
     <>
       <GlobalNav />
+      <JsonLd
+        data={[
+          serviceLd({ name: "Local Search", description: "The Map Pack is the SERP. Below it is the consolation prize. We build multi-location local search programs that rank, get reviewed, and convert \u2014 across every relevant geo \u00d7 intent combination.", url: "/solutions/organic-growth/local-search" }),
+          faqLd(FAQS),
+          breadcrumbLd([
+            { name: "Home", url: "/" },
+            { name: "Solutions", url: "/solutions" },
+            { name: "Organic Growth", url: "/solutions/organic-growth" },
+            { name: "Local Search", url: "/solutions/organic-growth/local-search" },
+          ]),
+        ]}
+      />
       <main className="relative">
         <GridOverlay />
 

@@ -2,6 +2,8 @@ import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo/meta";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { serviceLd, faqLd, breadcrumbLd } from "@/lib/seo/jsonld";
 import { GlobalNav } from "@/components/nav/GlobalNav";
 import { Footer } from "@/components/nav/Footer";
 import { GridOverlay } from "@/components/blocks/GridOverlay";
@@ -227,6 +229,18 @@ export default function InfluencerCreatorPartnershipPage() {
   return (
     <>
       <GlobalNav />
+      <JsonLd
+        data={[
+          serviceLd({ name: "Influencer & Creator Partnerships", description: "Most creator programs are media buys in disguise. We build them as growth assets \u2014 discovered, briefed, owned, measured, and indexed against the channels you already run.", url: "/solutions/brand-engagement-lifecycle/influencer-partnerships" }),
+          faqLd(FAQS),
+          breadcrumbLd([
+            { name: "Home", url: "/" },
+            { name: "Solutions", url: "/solutions" },
+            { name: "Brand & Engagement", url: "/solutions/brand-engagement-lifecycle" },
+            { name: "Influencer & Creator Partnerships", url: "/solutions/brand-engagement-lifecycle/influencer-partnerships" },
+          ]),
+        ]}
+      />
       <main className="relative">
         <GridOverlay />
 

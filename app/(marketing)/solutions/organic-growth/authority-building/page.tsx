@@ -2,6 +2,8 @@ import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo/meta";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { serviceLd, faqLd, breadcrumbLd } from "@/lib/seo/jsonld";
 import { GlobalNav } from "@/components/nav/GlobalNav";
 import { Footer } from "@/components/nav/Footer";
 import { GridOverlay } from "@/components/blocks/GridOverlay";
@@ -292,6 +294,18 @@ export default function AuthorityBuildingPage() {
   return (
     <>
       <GlobalNav />
+      <JsonLd
+        data={[
+          serviceLd({ name: "Authority Building", description: "Stop building links. Start building citations. Authority isn\u2019t bought \u2014 it\u2019s earned in publications that matter, then leveraged across the rest of the practice.", url: "/solutions/organic-growth/authority-building" }),
+          faqLd(FAQS),
+          breadcrumbLd([
+            { name: "Home", url: "/" },
+            { name: "Solutions", url: "/solutions" },
+            { name: "Organic Growth", url: "/solutions/organic-growth" },
+            { name: "Authority Building", url: "/solutions/organic-growth/authority-building" },
+          ]),
+        ]}
+      />
       <main className="relative">
         <GridOverlay />
 

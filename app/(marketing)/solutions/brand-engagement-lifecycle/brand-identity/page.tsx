@@ -2,6 +2,8 @@ import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo/meta";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { serviceLd, faqLd, breadcrumbLd } from "@/lib/seo/jsonld";
 import { GlobalNav } from "@/components/nav/GlobalNav";
 import { Footer } from "@/components/nav/Footer";
 import { GridOverlay } from "@/components/blocks/GridOverlay";
@@ -215,6 +217,18 @@ export default function BrandIdentityPage() {
   return (
     <>
       <GlobalNav />
+      <JsonLd
+        data={[
+          serviceLd({ name: "Brand Identity", description: "Most identity projects solve the wrong problem. They optimize for how the brand looks in a deck \u2014 not how it performs in a paid ad, a checkout page, or a sales call. We design for the second one.", url: "/solutions/brand-engagement-lifecycle/brand-identity" }),
+          faqLd(FAQS),
+          breadcrumbLd([
+            { name: "Home", url: "/" },
+            { name: "Solutions", url: "/solutions" },
+            { name: "Brand & Engagement", url: "/solutions/brand-engagement-lifecycle" },
+            { name: "Brand Identity", url: "/solutions/brand-engagement-lifecycle/brand-identity" },
+          ]),
+        ]}
+      />
       <main className="relative">
         <GridOverlay />
 

@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import Script from "next/script";
 import localFont from "next/font/local";
 import { Analytics } from "@/lib/analytics/Analytics";
 import { WhatsAppButton } from "@/components/utility/WhatsAppButton";
 import { LiveChat } from "@/components/utility/LiveChat";
 import { organizationLd, websiteLd } from "@/lib/seo/jsonld";
+import { JsonLd } from "@/components/seo/JsonLd";
 import "@/styles/globals.css";
 import { envOr } from "@/lib/env";
 
@@ -109,16 +109,7 @@ export default function RootLayout({
       className={`${jakarta.variable} ${inter.variable} ${mono.variable}`}
     >
       <head>
-        <Script
-          id="ld-organization"
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationLd()) }}
-        />
-        <Script
-          id="ld-website"
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteLd()) }}
-        />
+        <JsonLd data={[organizationLd(), websiteLd()]} />
       </head>
       <body>
         {children}

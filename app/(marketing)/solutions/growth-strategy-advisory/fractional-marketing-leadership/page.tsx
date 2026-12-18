@@ -2,6 +2,8 @@ import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo/meta";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { serviceLd, faqLd, breadcrumbLd } from "@/lib/seo/jsonld";
 import { GlobalNav } from "@/components/nav/GlobalNav";
 import { Footer } from "@/components/nav/Footer";
 import { GridOverlay } from "@/components/blocks/GridOverlay";
@@ -312,6 +314,18 @@ export default function FractionalMarketingLeadershipPage() {
   return (
     <>
       <GlobalNav />
+      <JsonLd
+        data={[
+          serviceLd({ name: "Fractional Marketing Leadership", description: "Hire the role, not the headcount. A senior marketing operator embedded in your team two days a week \u2014 accountable to the number, not the slide deck.", url: "/solutions/growth-strategy-advisory/fractional-marketing-leadership" }),
+          faqLd(FAQS),
+          breadcrumbLd([
+            { name: "Home", url: "/" },
+            { name: "Solutions", url: "/solutions" },
+            { name: "Growth Strategy & Advisory", url: "/solutions/growth-strategy-advisory" },
+            { name: "Fractional Marketing Leadership", url: "/solutions/growth-strategy-advisory/fractional-marketing-leadership" },
+          ]),
+        ]}
+      />
       <main className="relative">
         <GridOverlay />
 
