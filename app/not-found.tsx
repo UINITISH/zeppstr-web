@@ -9,7 +9,7 @@ import { Footer } from "@/components/nav/Footer";
  */
 
 export const metadata: Metadata = {
-  title: "Page not found · Zeppstr",
+  title: "Page not found",
   robots: { index: false, follow: true },
 };
 
