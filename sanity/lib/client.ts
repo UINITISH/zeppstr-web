@@ -39,11 +39,52 @@ export const sanityConfig = {
   useCdn: false,
 };
 
+/**
+ * CONTENT CORRECTIONS (19 Dec 2026) — applied to every Sanity read.
+ *
+ * Wise Market reached AUD 2.7M at month 12, not month 6 (confirmed by Nitish).
+ * The code and seed data are fixed, but two Sanity documents
+ * (case-study-wise-market, industry-ecommerce-dtc) still say six months, and
+ * this project has no deployed Studio or write token to edit them. Until they
+ * are edited in Sanity, these exact phrases are corrected on read.
+ * Once Sanity is updated this is a no-op; delete it then.
+ */
+const TEXT_FIXES: Array<[string, string]> = [
+  ["AUD 2.7M in six months", "AUD 2.7M in 12 months"],
+  ["AUD 2.7 million within six months", "AUD 2.7 million within 12 months"],
+  ["67× Revenue Growth in 6 Months", "67× Revenue Growth in 12 Months"],
+];
+
+function fixContent<T>(value: T): T {
+  if (typeof value === "string") {
+    let s: string = value;
+    for (const [a, b] of TEXT_FIXES) if (s.includes(a)) s = s.split(a).join(b);
+    return s as unknown as T;
+  }
+  if (Array.isArray(value)) return value.map(fixContent) as unknown as T;
+  if (value && typeof value === "object") {
+    const o = value as Record<string, any>;
+    const out: Record<string, any> = {};
+    for (const k of Object.keys(o)) out[k] = fixContent(o[k]);
+    const isWise =
+      o._id === "case-study-wise-market" ||
+      o.slug?.current === "wise-market" ||
+      o.clientName === "Wise Market";
+    if (isWise && out.headlineTimeframe === "in 6 months") out.headlineTimeframe = "in 12 months";
+    return out as T;
+  }
+  return value;
+}
+
 /** Read-only client for ISR/SSG content fetching */
 export const sanity = createClient({
   ...sanityConfig,
   perspective: "published",
 });
+
+const rawFetch = sanity.fetch.bind(sanity);
+sanity.fetch = (async (...args: Parameters<typeof rawFetch>) =>
+  fixContent(await rawFetch(...args))) as typeof sanity.fetch;
 
 /** Builder for Sanity image URLs (responsive, transformed) */
 const builder = imageUrlBuilder(sanity);
