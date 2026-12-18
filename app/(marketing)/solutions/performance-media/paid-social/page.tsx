@@ -325,7 +325,7 @@ const FAQS = [
   {
     question: "What does it cost?",
     answer:
-      "Paid Social programs start at ₹6L/month for spend under ₹20L/month, scaling with managed spend + creative throughput. 6-month minimum. Quoted post-audit. Flat fee, not % of spend.",
+      "Fees are fixed per engagement, so the number matches the scope. 6-month minimum. Quoted post-audit. Flat fee, not % of spend.",
   },
 ];
 

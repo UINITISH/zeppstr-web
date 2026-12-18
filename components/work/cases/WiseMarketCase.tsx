@@ -14,11 +14,11 @@ import { CTABanner } from "@/components/blocks/CTABanner";
  *   - lib/case-study-metrics.ts "wise-market" (keywords ranked, referring domains,
  *     peak-month spend and return) — already published on the site.
  * Do not add a figure that is not in those files. Engagement length: 12 months (confirmed by Nitish, 17 Nov 2026). The AUD 2.7M
- * revenue milestone was reached within the first six months, per the source deck.
+ * revenue milestone was reached at month 12 (confirmed by Nitish, 19 Dec 2026; the source deck said six months, which was wrong).
  */
 
 const BEFORE_AFTER = [
-  { label: "Monthly revenue", before: "AUD 40K", after: "AUD 2.7M", note: "67× in six months" },
+  { label: "Monthly revenue", before: "AUD 40K", after: "AUD 2.7M", note: "67× in 12 months" },
   { label: "Organic keywords ranked", before: "~0", after: "12,300", note: "commercial and model-level terms" },
   { label: "Referring domains", before: "~0", after: "3,900", note: "earned, not bought" },
   { label: "Paid return, peak month", before: "from AUD 360K spend", after: "AUD 1.24M", note: "3.4× ROAS", noStrike: true },
@@ -134,7 +134,7 @@ export function WiseMarketCase() {
                 </p>
                 <h1 className="font-bold tracking-[-0.03em] text-display-xl leading-[1.02] text-balance">
                   Monthly revenue from AUD 40K to{" "}
-                  <span className="highlight-mark text-ink-headline whitespace-nowrap">AUD 2.7M</span> in six months.
+                  <span className="highlight-mark text-ink-headline whitespace-nowrap">AUD 2.7M</span> in 12 months.
                 </h1>
                 <p className="mt-8 font-body text-body-lg text-white/75 max-w-[56ch] leading-relaxed">
                   An Australian retailer of new and refurbished tech, in a category where margins are
@@ -164,7 +164,7 @@ export function WiseMarketCase() {
                   67×
                 </p>
                 <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.2em] text-white/60">
-                  Monthly revenue in six months
+                  Monthly revenue in 12 months
                 </p>
               </div>
             </div>
@@ -229,7 +229,7 @@ export function WiseMarketCase() {
             {[
               ["The challenge", "Wise Market was doing AUD 40K a month, nearly invisible in organic search, with paid carrying acquisition on its own."],
               ["What Zeppstr did", "Rebuilt site architecture and technical SEO, created pages for exact model-and-condition searches, earned links, and restructured paid for efficiency."],
-              ["The result", "Monthly revenue reached AUD 2.7M within six months, with 12,300 keywords ranked and 3,900 referring domains."],
+              ["The result", "Monthly revenue reached AUD 2.7M within 12 months, with 12,300 keywords ranked and 3,900 referring domains."],
             ].map(([k, v]) => (
               <div key={k} className="bg-white p-8">
                 <dt className="font-body font-semibold text-body text-ink-headline">{k}</dt>
@@ -254,7 +254,7 @@ export function WiseMarketCase() {
             </div>
             <p className="md:col-span-4 md:col-start-9 self-end font-body text-body-lg text-ink-body leading-relaxed">
               Revenue didn&apos;t jump because one channel spiked. Rankings, authority and paid
-              efficiency all moved in the same six months.
+              efficiency all moved in the same 12 months.
             </p>
           </div>
 
@@ -492,12 +492,12 @@ export function WiseMarketCase() {
           </h2>
           <div className="overflow-x-auto">
             <table className="w-full max-w-[820px] font-body text-body text-left border-collapse">
-              <caption className="sr-only">Wise Market engagement figures, before and after six months</caption>
+              <caption className="sr-only">Wise Market engagement figures, before and after 12 months</caption>
               <thead>
                 <tr className="border-b-2 border-ink-headline">
                   <th scope="col" className="py-3 pr-6 font-semibold text-ink-headline">Measure</th>
                   <th scope="col" className="py-3 pr-6 font-semibold text-ink-headline text-right">Before</th>
-                  <th scope="col" className="py-3 font-semibold text-ink-headline text-right">After six months</th>
+                  <th scope="col" className="py-3 font-semibold text-ink-headline text-right">After 12 months</th>
                 </tr>
               </thead>
               <tbody className="text-ink-body">

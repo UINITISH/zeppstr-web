@@ -286,7 +286,7 @@ const FAQS = [
   {
     question: "What does it cost?",
     answer:
-      "Programs start at ₹12L per quarter (audit + hypothesis bank + 4 sprints). Annual engagements ₹40L–60L depending on scope. Fixed scope, quoted after the audit.",
+      "Fees are fixed per engagement, so the number matches the scope. Fixed scope, quoted after the audit.",
   },
 ];
 

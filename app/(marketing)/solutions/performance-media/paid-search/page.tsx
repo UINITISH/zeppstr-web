@@ -339,7 +339,7 @@ const FAQS = [
   {
     question: "What does it cost?",
     answer:
-      "Paid Search programs start at ₹4L/month for accounts spending under ₹20L/month, scaling with managed spend. Minimum 6 months. Quoted post-audit. We don’t charge % of spend — that aligns nobody.",
+      "Fees are fixed per engagement, so the number matches the scope. Minimum 6 months. Quoted post-audit. We don’t charge % of spend — that aligns nobody.",
   },
 ];
 

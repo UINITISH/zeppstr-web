@@ -14,7 +14,7 @@ const RESULTS = [
   {
     figure: "67×",
     metric: "Revenue lift",
-    detail: "AUD 40K → AUD 2.7M in 6 months",
+    detail: "AUD 40K → AUD 2.7M in 12 months",
     client: "Wise Market — Australian e-commerce",
   },
   {

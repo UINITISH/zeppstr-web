@@ -1,4 +1,4 @@
-# Wise Market — AUD 40K to AUD 2.7M monthly revenue in six months
+# Wise Market — AUD 40K to AUD 2.7M monthly revenue in 12 months
 
 Source of record: `Case Study by Zeppstr.pdf` (Case Studies & Portfolio).
 Client: Wise Market (wisemarket.com.au) · Australia · E-commerce, new and
@@ -54,7 +54,7 @@ landing in top SERP positions:
 
 Paid efficiency improved materially against the rebuilt campaign structure.
 
-**Monthly revenue moved from AUD 40,000 to AUD 2.7 million within six months.**
+**Monthly revenue moved from AUD 40,000 to AUD 2.7 million within 12 months.**
 
 ## What this proves
 

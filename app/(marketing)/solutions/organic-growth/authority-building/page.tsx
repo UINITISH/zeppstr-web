@@ -282,7 +282,7 @@ const FAQS = [
   {
     question: "What does it cost?",
     answer:
-      "Authority Building engagements start at ₹6L/month for a 12-month minimum, scaling with publication tier ambition and source-asset volume. Quoted post-audit.",
+      "Fees are fixed per engagement, so the number matches the scope. Quoted post-audit.",
   },
 ];
 

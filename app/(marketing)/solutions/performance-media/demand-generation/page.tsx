@@ -336,7 +336,7 @@ const FAQS = [
   {
     question: "What does it cost?",
     answer:
-      "Demand programs start at ₹8L/month for B2B SaaS at growth stage, scaling with creation channel breadth and capture spend managed. 12-month minimum — the math doesn’t work shorter. Quoted post-audit.",
+      "Fees are fixed per engagement, so the number matches the scope. 12-month minimum — the math doesn’t work shorter. Quoted post-audit.",
   },
 ];
 

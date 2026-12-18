@@ -275,7 +275,7 @@ const FAQS = [
   {
     question: "What does it cost?",
     answer:
-      "Discovery cycles start at ₹5L per cycle (one decision, one method, fully run). Continuous discovery operations from ₹3L–6L/month. Fixed scope, quoted after the brief.",
+      "Fees are fixed per engagement, so the number matches the scope. Fixed scope, quoted after the brief.",
   },
 ];
 

@@ -19,7 +19,7 @@ interface IndustryCardProps {
  *
  *   real-estate  → /work/tru-aquapolis   ₹1.4 Cr media → ₹187.5 Cr closed,
  *                                        75 units, Jan–Aug 2026
- *   ecommerce-d2c → /work/wise-market    AUD 40K → AUD 2.7M in six months
+ *   ecommerce-d2c → /work/wise-market    AUD 40K → AUD 2.7M in 12 months
  *
  * The other four categories are ABSENT ON PURPOSE. The page's own FAQ states
  * that only two categories carry named results, so inventing a third here
@@ -39,7 +39,7 @@ const CATEGORY_PROOF: Record<string, { figure: string; note: string }> = {
      a mismatch here fails silently and the proof line just never appears. */
   "ecommerce-dtc": {
     figure: "AUD 40K → 2.7M",
-    note: "in six months — Wise Market",
+    note: "in 12 months — Wise Market",
   },
 };
 

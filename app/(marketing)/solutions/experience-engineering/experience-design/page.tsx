@@ -281,7 +281,7 @@ const FAQS = [
   {
     question: "What does it cost?",
     answer:
-      "Design system + key surfaces start at ₹18L for the 12-week engagement. Larger scope (full product, multi-brand) quoted post-audit. Ongoing governance from ₹3L/month.",
+      "Fees are fixed per engagement, so the number matches the scope. Larger scope (full product, multi-brand) quoted post-audit.",
   },
 ];
 

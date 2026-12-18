@@ -275,7 +275,7 @@ const FAQS = [
   {
     question: "What does it cost?",
     answer:
-      "Foundational builds start at ₹20L for the 12-week engagement. Larger scopes (multi-region, multi-brand, complex identity) quoted post-audit. Ongoing governance from ₹3L/month.",
+      "Fees are fixed per engagement, so the number matches the scope. Larger scopes (multi-region, multi-brand, complex identity) quoted post-audit.",
   },
 ];
 

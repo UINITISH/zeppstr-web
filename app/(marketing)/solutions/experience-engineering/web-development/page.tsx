@@ -286,7 +286,7 @@ const FAQS = [
   {
     question: "What does it cost?",
     answer:
-      "Marketing site builds start at ₹18L for the 12-week engagement. Product UI and headless commerce quoted post-architecture. Ongoing operation from ₹4L/month.",
+      "Fees are fixed per engagement, so the number matches the scope. Product UI and headless commerce quoted post-architecture.",
   },
 ];
 

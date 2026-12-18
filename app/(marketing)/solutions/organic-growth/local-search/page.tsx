@@ -347,7 +347,7 @@ const FAQS = [
   {
     question: "What does it cost?",
     answer:
-      "Local Search programs start at ₹4L/month for single-location, scaling with location count and intent breadth. 12-month minimum. Quoted post-audit.",
+      "Fees are fixed per engagement, so the number matches the scope. 12-month minimum. Quoted post-audit.",
   },
 ];
 

@@ -206,10 +206,10 @@ const PRACTICE_NUMBERS = [
     client: "Standard build",
   },
   {
-    figure: "₹62K",
+    figure: "1/16",
     metric: "Cost per deployable asset",
     detail:
-      "Effective per-asset cost once a single shoot day is planned to produce sixteen cuts rather than one hero film. The saving is in the planning, not the day rate.",
+      "Planning one shoot day for sixteen cuts instead of one hero film spreads the same day rate across sixteen assets. The saving is in the planning, not the day rate.",
     client: "Zeppstr — how we budget a shoot",
   },
   {
@@ -243,7 +243,7 @@ const FAQS = [
   {
     question: "Can you do a one-off film, not a quarterly program?",
     answer:
-      "Yes, but it’s rarely the efficient move. A one-off hero film at ₹15L produces one asset. The same shoot day, briefed differently, produces sixteen. We’ll usually advise the latter.",
+      "Yes, but it’s rarely the efficient move. A one-off hero film produces one asset. The same shoot day, briefed differently, produces sixteen. We’ll usually advise the latter.",
   },
   {
     question: "Do you handle on-camera talent, or do we bring it?",
@@ -258,7 +258,7 @@ const FAQS = [
   {
     question: "What does it cost?",
     answer:
-      "Quarterly programs (one shoot day, full asset suite, distribution-ready) start at ₹10L. Annual programs (4 shoot days, ~64 assets) run ₹35L–55L depending on production weight. Fixed scope, quoted after the brief.",
+      "Fees are fixed per engagement, so the number matches the scope. Fixed scope, quoted after the brief.",
   },
 ];
 
@@ -425,11 +425,11 @@ export default function VideoProductionPage() {
               </div>
               <div className="md:col-span-4 text-center md:text-left">
                 <p className="font-display font-light text-display-md text-white leading-[1.1] tracking-[-0.02em]">
-                  ₹62K / asset
+                  1/16 the cost
                 </p>
                 <p className="font-body text-body-sm text-white/65 leading-[1.5] mt-3 max-w-[34ch]">
-                  Industry baseline: ₹3L+ per cut. Same craft, fifth of the
-                  cost per deployable asset.
+                  Per deployable asset, against one hero film per shoot day.
+                  Same craft, same day rate.
                 </p>
               </div>
             </div>

@@ -200,7 +200,7 @@ const FAQS = [
   {
     question: "What does it cost?",
     answer:
-      "Brand Operating System builds start at ₹18L for the 12-week engagement. Governance is included inside the parent practice retainer. Fixed scope, quoted after the audit.",
+      "Fees are fixed per engagement, so the number matches the scope. Governance is included inside the parent practice retainer. Fixed scope, quoted after the audit.",
   },
   {
     question: "What if our team is the bottleneck, not the identity?",

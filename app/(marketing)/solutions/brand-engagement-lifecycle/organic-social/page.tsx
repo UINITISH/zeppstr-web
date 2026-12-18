@@ -284,7 +284,7 @@ const FAQS = [
   {
     question: "What does it cost?",
     answer:
-      "Format library builds start at ₹12L for the 12-week engagement. Ongoing operation runs ₹4L–8L/month depending on cadence and platforms. Fixed scope after the audit.",
+      "Fees are fixed per engagement and quoted after a short audit, so the number matches the scope. Fixed scope after the audit.",
   },
 ];
 

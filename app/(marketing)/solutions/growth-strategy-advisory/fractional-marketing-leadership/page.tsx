@@ -302,7 +302,7 @@ const FAQS = [
   {
     question: "What does it cost?",
     answer:
-      "Fractional CMO engagements run ₹6L–10L/month depending on company size, ownership scope, and weight. Minimum 12 months. Quoted post-onboarding diagnostic.",
+      "Fees are fixed per engagement, so the number matches the scope. Minimum 12 months. Quoted post-onboarding diagnostic.",
   },
 ];
 

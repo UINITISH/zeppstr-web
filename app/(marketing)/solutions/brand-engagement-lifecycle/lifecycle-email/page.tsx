@@ -254,7 +254,7 @@ const FAQS = [
   {
     question: "What does it cost?",
     answer:
-      "Lifecycle builds start at ₹15L for the 12-week engagement, then ₹4L–8L/month for ongoing operation or governance. Fixed scope, quoted after the audit.",
+      "Fees are fixed per engagement, so the number matches the scope. Fixed scope, quoted after the audit.",
   },
 ];
 

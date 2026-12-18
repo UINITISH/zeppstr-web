@@ -43,7 +43,7 @@ const META: SeedCaseStudy[] = [
     markdownFile: "wise-market.md",
     seoTitle: "Wise Market — 67× Revenue Growth in 6 Months | Zeppstr",
     seoDescription:
-      "How Wise Market scaled from AUD 40K to AUD 2.7M in six months by rebuilding the revenue engine end-to-end across organic, paid, and conversion.",
+      "How Wise Market scaled from AUD 40K to AUD 2.7M in 12 months by rebuilding the revenue engine end-to-end across organic, paid, and conversion.",
   },
   {
     _id: "case-study-tru-aquapolis",

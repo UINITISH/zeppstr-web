@@ -278,7 +278,7 @@ const FAQS = [
   {
     question: "What does it cost?",
     answer:
-      "Content Architecture engagements start at ₹6L/month for a 12-month minimum, scaling with territory count and production volume. Quoted post-audit.",
+      "Fees are fixed per engagement, so the number matches the scope. Quoted post-audit.",
   },
 ];
 

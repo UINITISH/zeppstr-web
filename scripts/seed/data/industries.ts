@@ -117,7 +117,7 @@ export const INDUSTRIES: SeedIndustry[] = [
       "We operate organic, paid, lifecycle and conversion as one connected system. Organic captures commercial intent at near-zero marginal cost. Paid fills the gaps and creates awareness. Email and SMS carry the repeat purchase that makes acquisition economics work. The site converts all of it.",
       "Lifecycle is usually the fastest win and the most neglected. In most accounts we open, the welcome and abandoned-cart flows are either missing or a single untouched email. Those two sequences typically carry a disproportionate share of email revenue once built properly.",
       "On the measurement side, browser-pixel tracking has undercounted conversions since App Tracking Transparency, which distorts both reporting and the platform's own optimisation. Server-side measurement is standard on our accounts rather than an upgrade.",
-      "Wise Market went from AUD 40K to AUD 2.7M in six months. Mini Leaves moved from 0.5% conversion to over 3% — which changed what they could afford to pay for traffic, and therefore what was possible.",
+      "Wise Market went from AUD 40K to AUD 2.7M in 12 months. Mini Leaves moved from 0.5% conversion to over 3% — which changed what they could afford to pay for traffic, and therefore what was possible.",
     ]),
     solutionsMostUsedIds: [
       "solution-organic-growth",
@@ -160,7 +160,7 @@ export const INDUSTRIES: SeedIndustry[] = [
     ],
     seoTitle: "E-commerce & D2C Marketing | Acquisition, Retention, Conversion",
     seoDescription:
-      "E-commerce growth as one system — organic, paid, lifecycle email and conversion. Wise Market scaled AUD 40K to AUD 2.7M in six months. Server-side measurement as standard.",
+      "E-commerce growth as one system — organic, paid, lifecycle email and conversion. Wise Market scaled AUD 40K to AUD 2.7M in 12 months. Server-side measurement as standard.",
   },
 
   // ────────────────────────────────────────────────────────────── SAAS / TECH

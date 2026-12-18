@@ -285,7 +285,7 @@ const FAQS = [
   {
     question: "What does it cost?",
     answer:
-      "Revenue System Design engagements run ₹12L–18L for the 8–12 week cycle, depending on company complexity. Annual operating plan + governance from ₹4L/month.",
+      "Fees are fixed per engagement and quoted after a short audit, so the number matches the scope.",
   },
 ];
 

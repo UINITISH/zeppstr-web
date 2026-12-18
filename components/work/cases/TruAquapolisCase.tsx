@@ -669,7 +669,7 @@ export function TruAquapolisCase() {
           <div className="grid md:grid-cols-2 gap-6">
             {[
               { name: "Invest in Sharjah", metric: "#1 for “invest in sharjah”", tag: "Real estate · Organic search", href: "/work/invest-in-sharjah" },
-              { name: "Wise Market", metric: "AUD 40K → AUD 2.7M in 6 months", tag: "E-commerce · Full-funnel growth", href: "/work/wise-market" },
+              { name: "Wise Market", metric: "AUD 40K → AUD 2.7M in 12 months", tag: "E-commerce · Full-funnel growth", href: "/work/wise-market" },
             ].map((r) => (
               <Link
                 key={r.href}

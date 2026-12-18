@@ -522,7 +522,7 @@ export const PRACTICE_CONTENT: Record<string, PracticeContent> = {
       {
         figure: "AUD 2.7M",
         metric: "Monthly revenue",
-        detail: "From AUD 40K, in six months",
+        detail: "From AUD 40K, in 12 months",
         client: "Wise Market",
       },
       {
@@ -548,7 +548,7 @@ export const PRACTICE_CONTENT: Record<string, PracticeContent> = {
       {
         question: "How long before organic shows up in revenue?",
         answer:
-          "Quarters, not weeks, and anyone promising otherwise is either buying links or counting branded search they already had. Wise Market reached AUD 2.7M monthly in six months, which is fast for this discipline and was possible because the technical foundation was rebuilt before anything was published.",
+          "Quarters, not weeks, and anyone promising otherwise is either buying links or counting branded search they already had. Wise Market reached AUD 2.7M monthly in 12 months, which is fast for this discipline and was possible because the technical foundation was rebuilt before anything was published.",
       },
       {
         question: "Do you guarantee rankings?",

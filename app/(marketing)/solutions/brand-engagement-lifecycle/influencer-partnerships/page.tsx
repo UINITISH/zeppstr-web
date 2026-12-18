@@ -217,7 +217,7 @@ const FAQS = [
   {
     question: "What does it cost?",
     answer:
-      "Programs start at ₹12L per quarter for the 12-creator mix (1 anchor + 3 resonance + 8 niche). Excludes creator fees themselves — we negotiate, you pay direct so there’s no markup.",
+      "Fees are fixed per engagement and quoted after a short audit, so the number matches the scope. Excludes creator fees themselves — we negotiate, you pay direct so there’s no markup.",
   },
 ];
 

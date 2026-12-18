@@ -257,7 +257,7 @@ const FAQS = [
   {
     question: "Is this the same as the diagnostic on the home page?",
     answer:
-      "No. The 45-minute paid diagnostic on the home page is a triage call — useful for fit and pointing at the right practice. This is the full written growth diagnostic — six weeks of work, ₹4L–6L, a 30–50 page document, refundable.",
+      "No. The 45-minute paid diagnostic on the home page is a triage call — useful for fit and pointing at the right practice. This is the full written growth diagnostic — six weeks of work, a 30–50 page document, refundable.",
   },
   {
     question: "Will you upsell us into a longer engagement?",
@@ -282,7 +282,7 @@ const FAQS = [
   {
     question: "What does it cost?",
     answer:
-      "₹4L–6L for the full written growth diagnostic, depending on company complexity. Six weeks end-to-end. Refundable if it doesn’t name something you didn’t already know.",
+      "Fees are fixed per engagement and quoted after a short audit, so the number matches the scope. Six weeks end-to-end. Refundable if it doesn’t name something you didn’t already know.",
   },
 ];
 
