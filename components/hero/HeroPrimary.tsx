@@ -295,7 +295,7 @@ export function HeroPrimary({
             },
             {
               figure: "AUD 40K → 2.7M",
-              label: "monthly revenue, six months",
+              label: "monthly revenue, 12 months",
               note: "e-commerce, Australia",
               href: "/work/wise-market",
             },

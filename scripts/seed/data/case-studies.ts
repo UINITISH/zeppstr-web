@@ -38,7 +38,7 @@ const META: SeedCaseStudy[] = [
       "solution-experience-engineering",
     ],
     headlineMetric: "AUD 40K → AUD 2.7M",
-    headlineTimeframe: "in 6 months",
+    headlineTimeframe: "in 12 months",
     publishedAt: "2024-11-15T09:00:00Z",
     markdownFile: "wise-market.md",
     seoTitle: "Wise Market — 67× Revenue Growth in 6 Months | Zeppstr",
