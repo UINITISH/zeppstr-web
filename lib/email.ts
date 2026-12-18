@@ -1,11 +1,23 @@
 import { Resend } from "resend";
+import nodemailer from "nodemailer";
 import { envOr } from "@/lib/env";
 
 /**
- * Email helper.
- * Uses Resend in production; logs to console in dev or when RESEND_API_KEY is unset.
+ * Email helper. Every website lead is emailed to ZEPPSTR_INBOX.
  *
- * Required env vars (production):
+ * Two ways to send, checked in this order:
+ *
+ * 1. YOUR OWN MAILBOX (simplest, added 18 Dec 2026) — no extra service.
+ *    SMTP_USER   — the mailbox that sends, e.g. nitish@zeppstr.com
+ *    SMTP_PASS   — an App Password for that mailbox (Google Account →
+ *                  Security → 2-Step Verification → App passwords). Never the
+ *                  normal login password.
+ *    SMTP_HOST   — optional, default smtp.gmail.com (Google Workspace / Gmail)
+ *    SMTP_PORT   — optional, default 465
+ *    Leads are sent FROM that mailbox TO ZEPPSTR_INBOX (which can be the same
+ *    address), with Reply-To set to the visitor so you can answer directly.
+ *
+ * 2. RESEND (only if SMTP_* is not set):
  *   RESEND_API_KEY      — your Resend API key
  *   ZEPPSTR_FROM_EMAIL  — sender address (default "Zeppstr Website <noreply@zeppstr.com>")
  *                         Note: requires domain verification in Resend dashboard
@@ -16,6 +28,23 @@ const FROM = envOr(process.env.ZEPPSTR_FROM_EMAIL, "Zeppstr Website <onboarding@
 export const PRIMARY_INBOX = envOr(process.env.ZEPPSTR_INBOX, "nitish@zeppstr.com");
 
 const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
+
+const SMTP_USER = process.env.SMTP_USER?.trim();
+const SMTP_PASS = process.env.SMTP_PASS?.replace(/\s+/g, ""); // Google shows app passwords with spaces
+const smtp =
+  SMTP_USER && SMTP_PASS
+    ? nodemailer.createTransport({
+        host: envOr(process.env.SMTP_HOST, "smtp.gmail.com"),
+        port: Number(envOr(process.env.SMTP_PORT, "465")),
+        secure: Number(envOr(process.env.SMTP_PORT, "465")) === 465,
+        auth: { user: SMTP_USER, pass: SMTP_PASS },
+      })
+    : null;
+
+/** True when a real email can go out (used by health checks). */
+export function emailConfigured(): boolean {
+  return Boolean(smtp || resend);
+}
 
 interface SendEmailOptions {
   to: string | string[];
@@ -32,6 +61,24 @@ export async function sendEmail(opts: SendEmailOptions): Promise<{
   stub?: boolean;
   error?: unknown;
 }> {
+  if (smtp) {
+    try {
+      const info = await smtp.sendMail({
+        from: `Zeppstr Website <${SMTP_USER}>`,
+        to: opts.to,
+        cc: opts.cc,
+        subject: opts.subject,
+        html: opts.html,
+        text: opts.text,
+        replyTo: opts.replyTo,
+      });
+      return { ok: true, id: info.messageId };
+    } catch (err) {
+      console.error("[email] SMTP send failed:", err);
+      return { ok: false, error: err };
+    }
+  }
+
   // Dev / no-key fallback — log payload so devs can verify shape
   if (!resend) {
     // eslint-disable-next-line no-console
@@ -121,7 +168,7 @@ export function emailTemplate({
 </body></html>`;
 }
 
-function escapeHtml(s: string): string {
+export function escapeHtml(s: string): string {
   return s
     .replace(/&/g, "&")
     .replace(/</g, "&lt;")

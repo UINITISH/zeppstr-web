@@ -1,4 +1,5 @@
 import { deliverLead } from "@/lib/lead";
+import { escapeHtml as e } from "@/lib/email";
 import { NextResponse } from "next/server";
 
 /**
@@ -77,7 +78,7 @@ export async function POST(req: Request) {
       {
         subject: `[Chat] ${data.name}${data.company ? ` — ${data.company}` : ""}`,
         replyTo: (data.email ?? "").trim(),
-        html: `<p><strong>${data.name}</strong> (${data.email})${data.company ? `, ${data.company}` : ""}</p><p>Intent: ${data.intent ?? "unknown"}<br>Page: ${data.page ?? "—"}<br>Path: ${data.trail?.join(" → ") ?? "—"}</p>`,
+        html: `<p><strong>${e(data.name ?? "")}</strong> (${e(data.email ?? "")})${data.company ? `, ${e(data.company)}` : ""}</p><p>Intent: ${e(data.intent ?? "unknown")}<br>Page: ${e(data.page ?? "—")}<br>Path: ${e(data.trail?.join(" → ") ?? "—")}</p>`,
       },
     );
 

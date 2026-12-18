@@ -1,4 +1,5 @@
 import { deliverLead } from "@/lib/lead";
+import { escapeHtml as e } from "@/lib/email";
 import { NextResponse } from "next/server";
 
 /**
@@ -52,17 +53,17 @@ function formatNoteBody(d: IntakePayload): string {
   return [
     "<strong>Diagnostic Intake — Preliminary Submission</strong>",
     "",
-    `<strong>Annual revenue:</strong> ${d.annualRevenue}`,
-    `<strong>Marketing investment:</strong> ${d.marketingBudget}/year`,
-    `<strong>Industry:</strong> ${d.industry}`,
+    `<strong>Annual revenue:</strong> ${e(String(d.annualRevenue))}`,
+    `<strong>Marketing investment:</strong> ${e(String(d.marketingBudget))}/year`,
+    `<strong>Industry:</strong> ${e(String(d.industry))}`,
     "",
-    `<strong>Channels currently running:</strong><br>${d.channels.join(", ") || "—"}`,
+    `<strong>Channels currently running:</strong><br>${e(d.channels.join(", ")) || "—"}`,
     "",
-    `<strong>Where it leaks:</strong><br>${d.constraints.map((c) => CONSTRAINT_LABELS[c] ?? c).join(", ")}`,
+    `<strong>Where it leaks:</strong><br>${e(d.constraints.map((c) => CONSTRAINT_LABELS[c] ?? c).join(", "))}`,
     "",
-    `<strong>Desired 12-month outcome:</strong><br>${d.desiredOutcome.replace(/\n/g, "<br>")}`,
+    `<strong>Desired 12-month outcome:</strong><br>${e(d.desiredOutcome).replace(/\n/g, "<br>")}`,
     "",
-    `<strong>Engagement timing:</strong> ${TIMELINE_LABELS[d.startTimeline] ?? d.startTimeline}`,
+    `<strong>Engagement timing:</strong> ${e(TIMELINE_LABELS[d.startTimeline] ?? String(d.startTimeline))}`,
     "",
     `<em>Submitted ${new Date().toISOString()} via /book-consultation</em>`,
   ].join("<br>");

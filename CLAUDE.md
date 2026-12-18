@@ -68,8 +68,10 @@ session does not undo them. Owner: Nitish Kumar (Founder), nitish@zeppstr.com.
    env vars for Preview AND Production. Verify, redeploy, test once.
    `HUBSPOT_TOKEN=... npm run hubspot:check` confirms the key's portal;
    add a deployment URL to test every form. Failures report to Sentry.
-2. **Email backup not set up:** `RESEND_API_KEY`, `ZEPPSTR_FROM_EMAIL` (a
-   verified zeppstr.com sender).
+2. **Lead emails not switched on yet.** Every form emails the lead to
+   `ZEPPSTR_INBOX` (default nitish@zeppstr.com). Simplest setup (18 Dec):
+   `SMTP_USER` = nitish@zeppstr.com + `SMTP_PASS` = a Google App Password
+   (sends through that mailbox, no extra service). Resend is the fallback.
 3. **Brand-led home page** is at `/preview/home-brand` (not live). Hero still
    undecided — options A–F at `/preview/hero`. Nitish wants the home page to be
    brand only; tools, AI stack and methodology move to `/how-we-work`
@@ -83,7 +85,8 @@ session does not undo them. Owner: Nitish Kumar (Founder), nitish@zeppstr.com.
    photos, Wise Market monthly revenue, logo files for 12 AI tools.
 
 ## Environment variables (set in Vercel, never in code)
-HUBSPOT_TOKEN · RESEND_API_KEY · ZEPPSTR_FROM_EMAIL · ZEPPSTR_INBOX ·
+HUBSPOT_TOKEN · SMTP_USER · SMTP_PASS · ZEPPSTR_INBOX · RESEND_API_KEY ·
+ZEPPSTR_FROM_EMAIL ·
 SANITY_API_TOKEN · SANITY_API_VERSION · SANITY_REVALIDATE_SECRET ·
 NEXT_PUBLIC_SANITY_PROJECT_ID · NEXT_PUBLIC_SANITY_DATASET ·
 NEXT_PUBLIC_SITE_URL · NEXT_PUBLIC_GA4_ID · NEXT_PUBLIC_CLARITY_ID ·
