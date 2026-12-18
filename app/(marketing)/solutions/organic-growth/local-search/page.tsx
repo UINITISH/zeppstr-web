@@ -310,10 +310,10 @@ const PRACTICE_NUMBERS = [
 
 const INDUSTRIES = [
   { name: "Real Estate", slug: "real-estate" },
-  { name: "Premium Retail", slug: "premium-retail" },
-  { name: "Multi-brand Operators", slug: "multi-brand-operators" },
-  { name: "Direct-to-Consumer", slug: "direct-to-consumer" },
-  { name: "B2B SaaS", slug: "b2b-saas" },
+  { name: "Premium Retail", slug: "ecommerce-dtc" },
+  { name: "Multi-brand Operators", slug: "ecommerce-dtc" },
+  { name: "Direct-to-Consumer", slug: "ecommerce-dtc" },
+  { name: "B2B SaaS", slug: "saas-tech" },
 ];
 
 const FAQS = [
@@ -976,7 +976,7 @@ export default function LocalSearchPage() {
               <div className="md:col-span-9 flex flex-wrap gap-x-7 md:gap-x-9 gap-y-3">
                 {INDUSTRIES.map((industry) => (
                   <Link
-                    key={industry.slug}
+                    key={industry.name}
                     href={`/industries/${industry.slug}`}
                     className="font-mono text-[13px] uppercase tracking-[0.18em] text-ink-headline border-b border-ink-headline pb-0.5 hover:text-ink-headline/60 hover:border-brand-yellow transition-colors"
                   >

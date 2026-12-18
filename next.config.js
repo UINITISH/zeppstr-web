@@ -29,6 +29,37 @@ const LEGACY_REDIRECTS = [
   { source: "/app-store-optimization", destination: "/solutions/experience-engineering/web-development", permanent: true },
   // Legacy About / Contact paths
   { source: "/about-us", destination: "/about", permanent: true },
+  // Old WordPress URLs with no redirect yet (crawled from zeppstr.com's
+  // sitemaps on 18 Dec 2026). Bangalore pages go to the matching service until
+  // the city pages (/industries/real-estate/bangalore etc.) exist.
+  { source: "/blog", destination: "/insights", permanent: true },
+  { source: "/privacy-policy", destination: "/privacy", permanent: true },
+  { source: "/terms-and-conditions-2", destination: "/terms", permanent: true },
+  { source: "/faqs-01", destination: "/faq", permanent: true },
+  { source: "/404-2", destination: "/", permanent: true },
+  { source: "/digital-marketing-agency-in-bangalore", destination: "/", permanent: true },
+  { source: "/digital-marketing-agency-in-hsr-layout", destination: "/", permanent: true },
+  { source: "/digital-marketing-services-in-bangalore", destination: "/solutions", permanent: true },
+  { source: "/local-digital-marketing-agency", destination: "/solutions/organic-growth/local-search", permanent: true },
+  { source: "/seo-agency-in-bangalore", destination: "/solutions/organic-growth/organic-search-strategy", permanent: true },
+  { source: "/seo-company-in-bangalore", destination: "/solutions/organic-growth/organic-search-strategy", permanent: true },
+  { source: "/ppc-services-2", destination: "/solutions/performance-media/paid-search", permanent: true },
+  { source: "/ppc-services-in-bangalore", destination: "/solutions/performance-media/paid-search", permanent: true },
+  { source: "/lead-generation-services-in-bangalore", destination: "/solutions/performance-media/demand-generation", permanent: true },
+  { source: "/email-marketing-services-in-bangalore", destination: "/solutions/brand-engagement-lifecycle/lifecycle-email", permanent: true },
+  { source: "/social-media-marketing-services-in-bangalore", destination: "/solutions/brand-engagement-lifecycle/organic-social", permanent: true },
+  { source: "/ui-ux-design-services-in-bangalore", destination: "/solutions/experience-engineering/experience-design", permanent: true },
+  { source: "/web-development-services-in-bangalore", destination: "/solutions/experience-engineering/web-development", permanent: true },
+  { source: "/the-ultimate-guide-to-finding-the-best-digital-marketing-agency-in-bangalore", destination: "/insights", permanent: true },
+  // WordPress theme demo content (portfolio items, team members with stock names)
+  { source: "/portfolio/:path*", destination: "/work", permanent: true },
+  { source: "/portfolio-category/:path*", destination: "/work", permanent: true },
+  { source: "/team/:path*", destination: "/about", permanent: true },
+  // Industry slugs that never existed but were linked from sub-service pages
+  { source: "/industries/b2b-saas", destination: "/industries/saas-tech", permanent: true },
+  { source: "/industries/direct-to-consumer", destination: "/industries/ecommerce-dtc", permanent: true },
+  { source: "/industries/premium-retail", destination: "/industries/ecommerce-dtc", permanent: true },
+  { source: "/industries/multi-brand-operators", destination: "/industries", permanent: true },
   // REMOVED 19 Aug 2026: { source: "/contact", destination: "/book-consultation" }
   //
   // This redirect made app/(marketing)/contact/page.tsx unreachable. That page

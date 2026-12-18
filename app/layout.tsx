@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     template: "%s · Zeppstr",
   },
   description:
-    "Zeppstr — Organic Growth, Performance Media & Brand Consulting. Your growth partner, embedded. We build structured revenue systems for businesses across Healthcare, SaaS, Real Estate, EdTech, Professional Services, and E-commerce.",
+    "Growth partner for Real Estate, Healthcare, SaaS, EdTech and E-commerce: SEO, performance media and brand, built as one revenue system. Bengaluru.",
   keywords: [
     "digital marketing agency",
     "SEO services",

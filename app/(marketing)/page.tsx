@@ -288,7 +288,7 @@ export default async function HomePage() {
             </>
           }
           body="Positioning. Journey. Measurement. Conversion. The structural layer beneath every channel — the difference between growth that compounds and spend that disappears. We rebuild the layer until the channels work because of it, not despite it."
-          link={{ label: "Read the full POV", href: "/about/our-pov" }}
+          link={{ label: "Read the full POV", href: "/about" }}
         />
 
         {/* ─── 5b. TESTIMONIALS — client words, verbatim ───
