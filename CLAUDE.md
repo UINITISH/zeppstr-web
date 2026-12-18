@@ -4,14 +4,22 @@ Read this first. It records the decisions behind the current work so a new
 session does not undo them. Owner: Nitish Kumar (Founder), nitish@zeppstr.com.
 
 ## Where things are
-- **Branch:** all redesign work is on `update-green-logo`. It is NOT merged to
-  `main`. Work on `update-green-logo` (or a branch off it) unless told otherwise.
+- **LIVE since 19 Dec 2026:** zeppstr.com serves `main` from Vercel.
+  `main` = production: every push to it goes live. Work on a branch
+  (`update-green-logo` or a new one), check its preview, then merge to `main`.
 - **Stack:** Next.js 14 App Router, Tailwind, Sanity CMS, Node 24 (`engines`
   pinned to `24.x` — Node 26 broke `next/font` on Vercel; don't unpin).
 - **Hosting:** Vercel, team `uinitishs-projects`, project `zeppstr-web`.
   Every push to a branch builds a preview:
   `https://zeppstr-web-git-<branch>-uinitishs-projects.vercel.app`
-  (Vercel login required). zeppstr.com is not yet connected to this project.
+  (Vercel login required). zeppstr.com (main) and www.zeppstr.com (308 → main)
+  are attached to this project.
+- **DNS:** Cloudflare, in the account chandreshkumar1207@gmail.com (not
+  Nitish's own nk7823454 account). Domain registered at GoDaddy. `@` and `www`
+  are CNAMEs to 1d9eccd9ce2d229c.vercel-dns-017.com (DNS only). The old
+  WordPress server is 118.139.182.217 (cpanel/whm/webdisk/admin still point
+  there). Undo = `@` back to A 118.139.182.217 proxied, `www` back to CNAME
+  zeppstr.com proxied. Don't touch MX/SPF/DKIM (Google Workspace email).
 - **Run locally:** `npm install`, then `npm run dev` (port 3100).
 - **Fonts are self-hosted** in `app/fonts` via `next/font/local` (17 Dec):
   `next/font/google` broke every Vercel build when Google changed its font
@@ -76,8 +84,10 @@ session does not undo them. Owner: Nitish Kumar (Founder), nitish@zeppstr.com.
    undecided — options A–F at `/preview/hero`. Nitish wants the home page to be
    brand only; tools, AI stack and methodology move to `/how-we-work`
    (preview at `/preview/how-we-work`).
-4. **Go live:** merge `update-green-logo` → `main`, connect zeppstr.com in
-   Vercel, then submit sitemap in Search Console.
+4. **After go-live (19 Dec):** submit https://zeppstr.com/sitemap.xml in
+   Search Console; add NEXT_PUBLIC_GA4_ID / NEXT_PUBLIC_CLARITY_ID; cancel the
+   GoDaddy WordPress hosting after 2–4 weeks; move zeppstr.com DNS into
+   Nitish's own Cloudflare account.
 5. **City SEO pages** planned: `/industries/real-estate/bangalore` and
    `/delhi-ncr` (plan in the Claude project doc and chat; needs Delhi keyword
    data and confirmed NCR proof first).
