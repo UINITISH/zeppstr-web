@@ -1,5 +1,10 @@
 import { notFound } from "next/navigation";
-import { RealEstateMarketing } from "@/components/industries/RealEstateMarketing";
+import { RealEstateMarketing, FAQS as REAL_ESTATE_FAQS } from "@/components/industries/RealEstateMarketing";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { serviceLd, faqLd, breadcrumbLd } from "@/lib/seo/jsonld";
+
+const REAL_ESTATE_DESCRIPTION =
+  "Real estate marketing company in Bangalore: Google, Meta, portals, channel partners, events and hoardings, tracked to bookings. TRU Aquapolis: 75 units sold from our leads.";
 import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
@@ -64,9 +69,9 @@ export async function generateMetadata({
   // Real estate has a bespoke all-channel page (1 Dec 2026).
   if (params.slug === "real-estate")
     return buildMetadata({
-      title: "Real Estate Marketing Agency in Bengaluru",
-      description:
-        "Google, Meta, portals, channel partners, events, print and hoardings, run as one system and tracked to bookings. TRU Aquapolis: 75 units closed from our leads.",
+      // Primary keyword: "real estate marketing companies bangalore" (19 Dec 2026).
+      title: "Real Estate Marketing Company in Bangalore",
+      description: REAL_ESTATE_DESCRIPTION,
       path: "/industries/real-estate",
     });
   return buildMetadata({
@@ -90,7 +95,23 @@ export default async function IndustryPage({
   });
 
   if (!industry) notFound();
-  if (params.slug === "real-estate") return <RealEstateMarketing />;
+  if (params.slug === "real-estate")
+    return (
+      <>
+        <JsonLd
+          data={[
+            serviceLd({ name: "Real estate marketing in Bangalore", description: REAL_ESTATE_DESCRIPTION, url: "/industries/real-estate" }),
+            faqLd(REAL_ESTATE_FAQS.map((f) => ({ question: f.q, answer: f.a }))),
+            breadcrumbLd([
+              { name: "Home", url: "/" },
+              { name: "Industries", url: "/industries" },
+              { name: "Real estate", url: "/industries/real-estate" },
+            ]),
+          ]}
+        />
+        <RealEstateMarketing />
+      </>
+    );
 
   const heroImg = industry.heroImage ? sanityImageProps(industry.heroImage, { width: 1600, height: 700 }) : null;
 
