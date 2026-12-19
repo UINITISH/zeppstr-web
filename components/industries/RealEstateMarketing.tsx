@@ -86,7 +86,11 @@ const TRACKING = [
   ["Digital", "Conversion tracking verified against the CRM, offline conversions sent back to Google and Meta"],
 ];
 
-const FAQS = [
+export const FAQS = [
+  {
+    q: "Are you a real estate marketing company in Bangalore?",
+    a: "Yes. Zeppstr is based in HSR Layout, Bengaluru, and works with developers and channel partners across the city. Our published real estate work includes TRU Aquapolis in East Bengaluru.",
+  },
   {
     q: "Do you handle offline and OOH, or only digital?",
     a: "All of it. We plan the full media mix and manage offline, OOH and print through our production and media partners, so one team owns the plan, the budget and the reporting.",
@@ -133,14 +137,15 @@ export function RealEstateMarketing() {
             </nav>
             <div className="grid md:grid-cols-12 gap-12 items-end">
               <div className="md:col-span-8">
-                <Eyebrow light>Real estate marketing · Bengaluru &amp; India</Eyebrow>
+                <Eyebrow light>Real estate marketing company · Bangalore (Bengaluru)</Eyebrow>
                 <h1 className="font-bold tracking-[-0.03em] text-display-xl leading-[1.02] text-balance">
                   Every channel that sells property, run as{" "}
                   <span className="highlight-mark text-ink-headline whitespace-nowrap">one system.</span>
                 </h1>
                 <p className="mt-8 font-body text-body-lg text-white/75 max-w-[58ch] leading-relaxed">
-                  Online, offline, OOH and channel partners, planned together, bought together and measured
-                  in one place, from first enquiry to site visit to booking.
+                  A real estate marketing company in Bangalore that runs online, offline, OOH and channel
+                  partners together, bought together and measured in one place, from first enquiry to site
+                  visit to booking.
                 </p>
                 <div className="mt-10 flex flex-wrap gap-4">
                   <Link href="/book-consultation" className="inline-flex items-center gap-2 rounded-md bg-brand-yellow px-7 py-4 font-body font-semibold text-body text-ink-headline hover:bg-white transition-colors">
@@ -275,6 +280,17 @@ export function RealEstateMarketing() {
               <Link href="/work/tru-aquapolis" className="mt-8 inline-block font-mono text-[11px] uppercase tracking-[0.2em] text-brand-yellow border-b-2 border-brand-yellow pb-1">
                 Read the case study →
               </Link>
+              <p className="mt-8 font-body text-body text-white/70 leading-relaxed max-w-[52ch]">
+                Need enquiries more than a full launch plan? See how we run{" "}
+                <Link href="/industries/real-estate/lead-generation" className="text-white underline underline-offset-4 hover:text-brand-yellow">
+                  real estate lead generation
+                </Link>
+                . For channel partner Invest in Sharjah we took the site to{" "}
+                <Link href="/work/invest-in-sharjah" className="text-white underline underline-offset-4 hover:text-brand-yellow">
+                  #1 on Google for &ldquo;invest in sharjah&rdquo;
+                </Link>
+                .
+              </p>
             </div>
             <dl className="md:col-span-5 md:col-start-8 grid grid-cols-2 gap-8">
               {[

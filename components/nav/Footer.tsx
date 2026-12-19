@@ -48,6 +48,7 @@ export function Footer() {
           <FooterLink href="/solutions/growth-strategy-advisory">Growth Strategy & Advisory</FooterLink>
           <FooterLink href="/solutions/organic-growth">Organic Growth Practice</FooterLink>
           <FooterLink href="/solutions/performance-media">Performance Media</FooterLink>
+          <FooterLink href="/performance-marketing-agency-bangalore">Performance Marketing, Bangalore</FooterLink>
           <FooterLink href="/solutions/experience-engineering">Experience & Engineering</FooterLink>
           <FooterLink href="/solutions/brand-engagement-lifecycle">Brand, Engagement & Lifecycle</FooterLink>
         </FooterCol>
@@ -56,6 +57,7 @@ export function Footer() {
           <FooterLink href="/industries/healthcare-wellness">Healthcare</FooterLink>
           <FooterLink href="/industries/saas-tech">SaaS / Tech</FooterLink>
           <FooterLink href="/industries/real-estate">Real Estate</FooterLink>
+          <FooterLink href="/industries/real-estate/lead-generation">Real Estate Lead Generation</FooterLink>
           <FooterLink href="/industries/edtech-education">EdTech</FooterLink>
           <FooterLink href="/industries/professional-services">Professional Services</FooterLink>
           <FooterLink href="/industries/ecommerce-dtc">E-commerce / D2C</FooterLink>
