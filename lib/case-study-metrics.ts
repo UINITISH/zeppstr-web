@@ -38,7 +38,7 @@ export const CASE_STUDY_METRICS: Record<string, CaseStudyMetrics> = {
   // ── Live case studies (already seeded) ──
   "wise-market": {
     stats: [
-      { label: "Monthly revenue", before: "AUD 40K", after: "AUD 2.7M", delta: "+67×" },
+      { label: "Sales from ads, three months", before: "AUD 566K spend", after: "AUD 2M", delta: "3.5× ROAS" },
       { label: "Organic keywords ranked", before: "~0", after: "12,300", delta: "+12,300" },
       { label: "Referring domains", before: "~0", after: "3,900", delta: "+3,900" },
       { label: "Peak-month return", before: "AUD 360K spend", after: "AUD 1.24M", delta: "3.4× ROAS" },

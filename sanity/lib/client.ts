@@ -42,7 +42,7 @@ export const sanityConfig = {
 /**
  * CONTENT CORRECTIONS (19 Dec 2026) — applied to every Sanity read.
  *
- * Wise Market reached AUD 2.7M at month 12, not month 6 (confirmed by Nitish).
+ * Wise Market now leads with ad-tracked sales; see wise-market.md.
  * The code and seed data are fixed, but two Sanity documents
  * (case-study-wise-market, industry-ecommerce-dtc) still say six months, and
  * this project has no deployed Studio or write token to edit them. Until they
@@ -53,6 +53,23 @@ const TEXT_FIXES: Array<[string, string]> = [
   ["AUD 2.7M in six months", "AUD 2.7M in 12 months"],
   ["AUD 2.7 million within six months", "AUD 2.7 million within 12 months"],
   ["67× Revenue Growth in 6 Months", "67× Revenue Growth in 12 Months"],
+  // Wise Market: ad-tracked sales. Longer phrases first, so the short ones
+  // below never leave half a sentence behind.
+  ["67× Revenue Growth in 12 Months", "AUD 2M in Ad Sales at a 3.5× Return"],
+  [
+    "How Wise Market scaled from AUD 40K to AUD 2.7M in 12 months by rebuilding the revenue engine end-to-end across",
+    "How Wise Market made AUD 2M in sales from ads in three months at a 3.5× return, with work across",
+  ],
+  ["Wise Market hit that ceiling at AUD 40K a month.", "Wise Market hit that ceiling."],
+  [
+    "Wise Market went from AUD 40K to AUD 2.7M in 12 months.",
+    "Wise Market made AUD 2M in sales from ads in three months, at a 3.5× return.",
+  ],
+  [
+    "Wise Market scaled AUD 40K to AUD 2.7M in 12 months.",
+    "Wise Market: AUD 2M in ad sales in three months, 3.5× return.",
+  ],
+  ["AUD 40K → AUD 2.7M", "AUD 2M in sales from ads"],
   // Mini Leaves: dated store figures, January to July 2023.
   [
     "0.5% → 3%+ conversion · ₹60L+/mo run rate",
@@ -80,7 +97,8 @@ function fixContent<T>(value: T): T {
       o._id === "case-study-wise-market" ||
       o.slug?.current === "wise-market" ||
       o.clientName === "Wise Market";
-    if (isWise && out.headlineTimeframe === "in 6 months") out.headlineTimeframe = "in 12 months";
+    if (isWise && /^in (6|12) months$/.test(out.headlineTimeframe ?? ""))
+      out.headlineTimeframe = "in three months, at a 3.5× return";
     return out as T;
   }
   return value;

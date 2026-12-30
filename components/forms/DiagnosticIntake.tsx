@@ -291,7 +291,7 @@ export function DiagnosticIntake() {
               </div>
 
               <p className="mt-8 font-body text-body-sm text-ink-muted leading-relaxed max-w-[44ch]">
-                Wise Market grew AUD 40K → AUD 2.7M in 12 months. Mini Leaves
+                Wise Market made AUD 2M in sales from ads in three months, at a 3.5× return. Mini Leaves
                 grew monthly online sales 7.5× in seven months. Tru Aquapolis sold 75
                 apartments — ₹187.5 Cr — from ₹1.4 Cr of media. The same
                 architecture, applied across categories.

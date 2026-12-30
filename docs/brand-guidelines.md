@@ -172,7 +172,7 @@ Pulled directly from the locked brand tokens (`tailwind.config.ts` / `globals.cs
 
 | Metric | Result | Client |
 |---|---|---|
-| Revenue lift | **AUD 40K → AUD 2.7M in 6 months** | Wise Market — Australian e-commerce |
+| Sales from ads | **AUD 2M in three months at a 3.5× return** | Wise Market — Australian e-commerce |
 | Monthly online sales | **7.5× in 7 months (₹37,461 → ₹2,80,456, Jan–Jul 2023); conversion 0.93% → 2.7%; ad spend 80% → 27% of sales** | Mini Leaves — Indian DTC consumer brand |
 | Demand reach | 3 premium flats sold direct from generated leads | Tru Aquapolis — Indian premium real estate |
 

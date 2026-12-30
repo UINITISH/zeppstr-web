@@ -294,8 +294,8 @@ export function HeroPrimary({
               href: "/work/tru-aquapolis",
             },
             {
-              figure: "AUD 40K → 2.7M",
-              label: "monthly revenue, 12 months",
+              figure: "AUD 2M",
+              label: "in sales from ads in three months, at a 3.5× return",
               note: "e-commerce, Australia",
               href: "/work/wise-market",
             },

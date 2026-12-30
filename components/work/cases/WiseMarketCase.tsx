@@ -13,12 +13,12 @@ import { CTABanner } from "@/components/blocks/CTABanner";
  *   - deliverables/content/case-studies/wise-market.md (revenue, rankings table)
  *   - lib/case-study-metrics.ts "wise-market" (keywords ranked, referring domains,
  *     peak-month spend and return) — already published on the site.
- * Do not add a figure that is not in those files. Engagement length: 12 months (confirmed by Nitish, 17 Nov 2026). The AUD 2.7M
- * revenue milestone was reached at month 12 (confirmed by Nitish, 19 Dec 2026; the source deck said six months, which was wrong).
+ * Do not add a figure that is not in those files. Engagement length: 12 months (confirmed by Nitish, 17 Nov 2026).
+ * Headline: ad-tracked sales, September to November: AUD 565,764 spend, AUD 1,995,581 sales (3.5×).
  */
 
 const BEFORE_AFTER = [
-  { label: "Monthly revenue", before: "AUD 40K", after: "AUD 2.7M", note: "67× in 12 months" },
+  { label: "Sales from ads, three months", before: "from AUD 566K spend", after: "AUD 2M", note: "3.5× return on ad spend", noStrike: true },
   { label: "Organic keywords ranked", before: "~0", after: "12,300", note: "commercial and model-level terms" },
   { label: "Referring domains", before: "~0", after: "3,900", note: "earned, not bought" },
   { label: "Paid return, peak month", before: "from AUD 360K spend", after: "AUD 1.24M", note: "3.4× ROAS", noStrike: true },
@@ -69,8 +69,8 @@ const RANKINGS = [
 
 const LESSONS = [
   {
-    title: "A 67× movement is not a campaign result.",
-    body: "Nothing in a single channel moves a business that far. What moved was the structure underneath every channel.",
+    title: "A good return on ads starts outside the ad account.",
+    body: "Paid worked harder because the site structure and the search pages underneath it were rebuilt first.",
   },
   {
     title: "Win the search results page, because that's where the sale is decided.",
@@ -133,8 +133,15 @@ export function WiseMarketCase() {
                   · Australia
                 </p>
                 <h1 className="font-bold tracking-[-0.03em] text-display-xl leading-[1.02] text-balance">
-                  Monthly revenue from AUD 40K to{" "}
-                  <span className="highlight-mark text-ink-headline whitespace-nowrap">AUD 2.7M</span> in 12 months.
+                  {/* All-caps on a dark ground: lift the band so it covers the cap tops. */}
+                  <span
+                    className="highlight-mark text-ink-headline whitespace-nowrap"
+                    style={{ backgroundPosition: "0 0.02em" }}
+                  >
+                    AUD 2M
+                  </span>{" "}
+                  in sales from ads
+                  in three months, at a 3.5× return.
                 </h1>
                 <p className="mt-8 font-body text-body-lg text-white/75 max-w-[56ch] leading-relaxed">
                   An Australian retailer of new and refurbished tech, in a category where margins are
@@ -161,10 +168,10 @@ export function WiseMarketCase() {
               </div>
               <div className="md:col-span-4 md:text-right">
                 <p className="font-display font-extralight leading-none tracking-[-0.04em] text-[96px] md:text-[148px] text-brand-yellow">
-                  67×
+                  3.5×
                 </p>
                 <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.2em] text-white/60">
-                  Monthly revenue in 12 months
+                  Return on ad spend, three months
                 </p>
               </div>
             </div>
@@ -227,9 +234,9 @@ export function WiseMarketCase() {
           </h2>
           <dl className="grid md:grid-cols-3 gap-px bg-ink-headline/15 border border-ink-headline/15 rounded-lg overflow-hidden">
             {[
-              ["The challenge", "Wise Market was doing AUD 40K a month, nearly invisible in organic search, with paid carrying acquisition on its own."],
+              ["The challenge", "Wise Market was nearly invisible in organic search, with paid carrying acquisition on its own."],
               ["What Zeppstr did", "Rebuilt site architecture and technical SEO, created pages for exact model-and-condition searches, earned links, and restructured paid for efficiency."],
-              ["The result", "Monthly revenue reached AUD 2.7M within 12 months, with 12,300 keywords ranked and 3,900 referring domains."],
+              ["The result", "Ads brought in AUD 2M in sales in three months at a 3.5× return, with 12,300 keywords ranked and 3,900 referring domains."],
             ].map(([k, v]) => (
               <div key={k} className="bg-white p-8">
                 <dt className="font-body font-semibold text-body text-ink-headline">{k}</dt>
@@ -253,7 +260,7 @@ export function WiseMarketCase() {
               </h2>
             </div>
             <p className="md:col-span-4 md:col-start-9 self-end font-body text-body-lg text-ink-body leading-relaxed">
-              Revenue didn&apos;t jump because one channel spiked. Rankings, authority and paid
+              No single channel did this on its own. Rankings, authority and paid
               efficiency all moved in the same 12 months.
             </p>
           </div>
@@ -304,7 +311,6 @@ export function WiseMarketCase() {
                 ))}
               </ul>
               <p>
-                Revenue sat at <strong className="text-ink-headline">AUD 40,000 a month</strong>.
                 Organic visibility was minimal, and paid campaigns were spending without a structure
                 that made the spend defensible.
               </p>
@@ -502,8 +508,8 @@ export function WiseMarketCase() {
               </thead>
               <tbody className="text-ink-body">
                 {[
-                  ["Monthly revenue", "AUD 40K", "AUD 2.7M"],
-                  ["Revenue multiple", "—", "67×"],
+                  ["Sales from ads, three months", "—", "AUD 2M"],
+                  ["Return on ad spend, three months", "—", "3.5×"],
                   ["Organic keywords ranked", "~0", "12,300"],
                   ["Referring domains", "~0", "3,900"],
                   ["Tracked commercial terms in top 10", "—", "8 of 8"],

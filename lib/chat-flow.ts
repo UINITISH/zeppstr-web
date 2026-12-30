@@ -161,7 +161,7 @@ export const CHAT_FLOW: Record<string, ChatNode> = {
       {
         label: "Wise Market case study",
         href: "/work/wise-market",
-        note: "AUD 40K to AUD 2.7M monthly in 12 months",
+        note: "AUD 2M in sales from ads in three months, 3.5× return",
       },
     ],
     options: [

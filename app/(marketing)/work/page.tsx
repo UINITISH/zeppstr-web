@@ -124,7 +124,7 @@ export default async function WorkHubPage() {
             {[
               ["₹187.5 Cr", "Closed from leads we generated"],
               ["75", "Apartments sold on ₹1.4 Cr of media"],
-              ["67×", "Revenue growth in 12 months"],
+              ["3.5×", "Return on ad spend for an Australian retailer, three months"],
               ["#1", "For a client's own category term"],
             ].map(([v, l]) => (
               <div key={l}>

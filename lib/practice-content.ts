@@ -509,14 +509,14 @@ export const PRACTICE_CONTENT: Record<string, PracticeContent> = {
         title: "Compound",
         duration: "Months 6+",
         body:
-          "Organic is the channel where the work you did in month three is still paying in month thirty. Wise Market's revenue curve is the shape this produces when the foundation holds.",
+          "Organic is the channel where the work you did in month three is still paying in month thirty. That only happens when the foundation holds.",
       },
     ],
     practiceNumbers: [
       {
-        figure: "AUD 2.7M",
-        metric: "Monthly revenue",
-        detail: "From AUD 40K, in 12 months",
+        figure: "AUD 2M",
+        metric: "Sales from ads in three months",
+        detail: "At a 3.5× return, alongside the organic work",
         client: "Wise Market",
       },
       {
@@ -542,7 +542,7 @@ export const PRACTICE_CONTENT: Record<string, PracticeContent> = {
       {
         question: "How long before organic shows up in revenue?",
         answer:
-          "Quarters, not weeks, and anyone promising otherwise is either buying links or counting branded search they already had. Wise Market reached AUD 2.7M monthly in 12 months, which is fast for this discipline and was possible because the technical foundation was rebuilt before anything was published.",
+          "Quarters, not weeks, and anyone promising otherwise is either buying links or counting branded search they already had. It moves faster when the technical foundation is rebuilt before anything is published.",
       },
       {
         question: "Do you guarantee rankings?",

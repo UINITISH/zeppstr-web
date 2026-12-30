@@ -12,9 +12,9 @@ import Link from "next/link";
 
 const RESULTS = [
   {
-    figure: "67×",
-    metric: "Revenue lift",
-    detail: "AUD 40K → AUD 2.7M in 12 months",
+    figure: "3.5×",
+    metric: "Return on ad spend",
+    detail: "AUD 2M in sales from ads in three months",
     client: "Wise Market — Australian e-commerce",
   },
   {

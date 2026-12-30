@@ -1,4 +1,4 @@
-# Wise Market — AUD 40K to AUD 2.7M monthly revenue in 12 months
+# Wise Market — AUD 2M in sales from ads in three months
 
 Source of record: `Case Study by Zeppstr.pdf` (Case Studies & Portfolio).
 Client: Wise Market (wisemarket.com.au) · Australia · E-commerce, new and
@@ -10,7 +10,7 @@ Wise Market sells new and refurbished consumer technology into the Australian
 market — a category where margin is thin, price comparison is one tab away, and
 the buyer's decision is made on a search results page rather than on your website.
 
-Monthly revenue sat at AUD 40,000. Organic visibility was minimal in a category
+Organic visibility was minimal in a category
 where the highest-intent traffic is almost entirely search-led, and paid campaigns
 were spending without a structure that made the spend defensible.
 
@@ -54,14 +54,20 @@ landing in top SERP positions:
 
 Paid efficiency improved materially against the rebuilt campaign structure.
 
-**Monthly revenue moved from AUD 40,000 to AUD 2.7 million within 12 months.**
+Results from ads, September to November:
+
+| Month | Ad spend (AUD) | Sales from ads (AUD) | Return |
+| --- | --- | --- | --- |
+| September | 52,985 | 271,624 | 5.1× |
+| October | 359,829 | 1,235,938 | 3.4× |
+| November | 152,950 | 488,019 | 3.2× |
+| **Total** | **565,764** | **1,995,581** | **3.5×** |
 
 ## What this proves
 
-A 67× revenue movement is not a campaign result. Nothing in a single channel moves
-a business that far.
+A good return on ads starts outside the ad account.
 
-What moved was the structure underneath: search pages built to intercept the exact
+What changed was the structure underneath: search pages built to intercept the exact
 queries a refurbished-tech buyer types, an architecture that let those pages rank,
 and a paid account rebuilt to stop paying for demand the organic side could now win
 for free. Each channel stopped competing with the others and started compounding.

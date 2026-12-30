@@ -111,13 +111,13 @@ export const INDUSTRIES: SeedIndustry[] = [
     whatsBroken: paragraphsToPt([
       "Most e-commerce marketing is single-channel optimisation in isolation. SEO does its thing, paid does its thing, the site does its thing, and email is a newsletter nobody has looked at in a year. Each has a ceiling, and the brand hits it.",
       "The ceiling usually arrives as rising acquisition costs. Paid social gets more expensive, the blended CAC creeps up, and the response is to spend more on the channel that is already the constraint — rather than on the retention economics that would make the spend affordable.",
-      "Wise Market hit that ceiling at AUD 40K a month. The fix was not more ads. It was rebuilding the system underneath them.",
+      "Wise Market hit that ceiling. The fix was not more ads. It was rebuilding the system underneath them.",
     ]),
     ourApproach: paragraphsToPt([
       "We operate organic, paid, lifecycle and conversion as one connected system. Organic captures commercial intent at near-zero marginal cost. Paid fills the gaps and creates awareness. Email and SMS carry the repeat purchase that makes acquisition economics work. The site converts all of it.",
       "Lifecycle is usually the fastest win and the most neglected. In most accounts we open, the welcome and abandoned-cart flows are either missing or a single untouched email. Those two sequences typically carry a disproportionate share of email revenue once built properly.",
       "On the measurement side, browser-pixel tracking has undercounted conversions since App Tracking Transparency, which distorts both reporting and the platform's own optimisation. Server-side measurement is standard on our accounts rather than an upgrade.",
-      "Wise Market went from AUD 40K to AUD 2.7M in 12 months. Mini Leaves moved from 0.93% conversion to 2.7% — which changed what they could afford to pay for traffic, and therefore what was possible.",
+      "Wise Market made AUD 2M in sales from ads in three months, at a 3.5× return. Mini Leaves moved from 0.93% conversion to 2.7% — which changed what they could afford to pay for traffic, and therefore what was possible.",
     ]),
     solutionsMostUsedIds: [
       "solution-organic-growth",
@@ -160,7 +160,7 @@ export const INDUSTRIES: SeedIndustry[] = [
     ],
     seoTitle: "E-commerce & D2C Marketing | Acquisition, Retention, Conversion",
     seoDescription:
-      "E-commerce growth as one system — organic, paid, lifecycle email and conversion. Wise Market scaled AUD 40K to AUD 2.7M in 12 months. Server-side measurement as standard.",
+      "E-commerce growth as one system — organic, paid, lifecycle email and conversion. Wise Market: AUD 2M in ad sales in three months, 3.5× return. Server-side measurement as standard.",
   },
 
   // ────────────────────────────────────────────────────────────── SAAS / TECH

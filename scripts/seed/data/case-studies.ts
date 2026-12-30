@@ -37,13 +37,13 @@ const META: SeedCaseStudy[] = [
       "solution-performance-media",
       "solution-experience-engineering",
     ],
-    headlineMetric: "AUD 40K → AUD 2.7M",
-    headlineTimeframe: "in 12 months",
+    headlineMetric: "AUD 2M in sales from ads",
+    headlineTimeframe: "in three months, at a 3.5× return",
     publishedAt: "2024-11-15T09:00:00Z",
     markdownFile: "wise-market.md",
-    seoTitle: "Wise Market — 67× Revenue Growth in 6 Months | Zeppstr",
+    seoTitle: "Wise Market — AUD 2M in Ad Sales at a 3.5× Return | Zeppstr",
     seoDescription:
-      "How Wise Market scaled from AUD 40K to AUD 2.7M in 12 months by rebuilding the revenue engine end-to-end across organic, paid, and conversion.",
+      "How Wise Market made AUD 2M in sales from ads in three months at a 3.5× return, with work across organic, paid, and conversion.",
   },
   {
     _id: "case-study-tru-aquapolis",
