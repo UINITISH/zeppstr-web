@@ -30,7 +30,7 @@ export const metadata: Metadata = buildMetadata({
   path: "/privacy",
 });
 
-const UPDATED = "19 August 2026";
+const UPDATED = "30 December 2026";
 
 export default function PrivacyPage() {
   return (
@@ -65,8 +65,8 @@ export default function PrivacyPage() {
                 What we collect
               </h2>
               <p className="mb-4">
-                We only collect what you actively submit. There are three forms
-                on this site:
+                We collect what you submit through the forms on this site, and
+                a record of how you reached us:
               </p>
               <ul className="space-y-3 pl-5 list-disc marker:text-ink-muted">
                 <li>
@@ -88,6 +88,27 @@ export default function PrivacyPage() {
                     Newsletter signup
                   </strong>{" "}
                   — email address only.
+                </li>
+                <li>
+                  <strong className="font-medium text-ink-headline">
+                    Chat
+                  </strong>{" "}
+                  — name, email, company, and the options you chose in the chat.
+                </li>
+                <li>
+                  <strong className="font-medium text-ink-headline">
+                    Article comments
+                  </strong>{" "}
+                  — name, email address, and your comment.
+                </li>
+                <li>
+                  <strong className="font-medium text-ink-headline">
+                    How you reached us
+                  </strong>{" "}
+                  — the site, search or ad that brought you here and the first
+                  page you opened. This is remembered in your browser’s local
+                  storage for up to 90 days, and is sent to us only if you
+                  submit a form.
                 </li>
               </ul>
               <p className="mt-4">
@@ -123,6 +144,10 @@ export default function PrivacyPage() {
               <ul className="space-y-2 pl-5 list-disc marker:text-ink-muted">
                 <li>Vercel — website hosting and delivery</li>
                 <li>Sanity — content management (no visitor data)</li>
+                <li>
+                  Findmigo — our customer relationship management (CRM) system,
+                  which stores the details you submit and how you reached us
+                </li>
                 <li>Resend — transactional email delivery for form submissions</li>
                 <li>Beehiiv — newsletter subscriptions</li>
                 <li>Cloudflare Turnstile — spam protection on forms</li>

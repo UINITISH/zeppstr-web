@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import Script from "next/script";
 import { Analytics } from "@/lib/analytics/Analytics";
 import { WhatsAppButton } from "@/components/utility/WhatsAppButton";
 import { LiveChat } from "@/components/utility/LiveChat";
@@ -122,6 +123,14 @@ export default function RootLayout({
             env var is set, so the right corner stays empty until then. */}
         <WhatsAppButton />
         <LiveChat />
+        {/* Findmigo (CRM): copies each accepted form submission to the CRM.
+            The key is public by design and only works on zeppstr.com, so
+            previews and localhost load the script but save no leads. */}
+        <Script
+          src="https://www.findmigo.com/capture.js"
+          data-site="site_07oiAR_R1-_HZY6Y_Cej8KRe"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );
