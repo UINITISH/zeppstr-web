@@ -37,6 +37,16 @@ customer relationship, not the brand's.
 
 ## What changed
 
+Monthly online sales grew 7.5× in seven months, while ad spend fell from about
+80% of sales to about 27%:
+
+| | January 2023 | July 2023 | Change |
+| --- | --- | --- | --- |
+| Total sales | ₹37,461 | ₹2,80,456 | 7.5× |
+| Orders | 42 | 420 | 10× |
+| Conversion rate | 0.93% | 2.7% | About 3× |
+| Ad spend as a share of sales | About 80% | About 27% | Down by two thirds |
+
 Website traffic and visibility rose significantly, with a set of category-intent
 keywords ranking in top SERP positions:
 

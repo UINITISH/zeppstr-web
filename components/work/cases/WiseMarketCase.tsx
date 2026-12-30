@@ -573,7 +573,7 @@ export function WiseMarketCase() {
           <div className="grid md:grid-cols-2 gap-6">
             {[
               { name: "Tru Aquapolis", metric: "75 apartments sold on ₹1.4 Cr of media", tag: "Real estate · Performance media", href: "/work/tru-aquapolis" },
-              { name: "Mini Leaves", metric: "0.5% → 3%+ conversion", tag: "E-commerce · Conversion", href: "/work/mini-leaves" },
+              { name: "Mini Leaves", metric: "7.5× monthly online sales in 7 months", tag: "E-commerce · Conversion", href: "/work/mini-leaves" },
             ].map((r) => (
               <Link
                 key={r.href}

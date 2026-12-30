@@ -46,7 +46,7 @@ const ROSTER: RosterClient[] = [
   { name: "Tristar Online", sector: "E-commerce / D2C", country: "Australia", image: "/case-screenshots/tristar-online.jpg", logo: "/client-logos/v3/tristar-online.png" },
   { name: "Aishwarya Interiors", sector: "Real Estate", country: "India", image: "/case-screenshots/aishwarya-interiors.jpg", logo: "/client-logos/v3/aishwarya-interiors.png" },
   // No site screenshot on file yet — these fall back to the logo lockup.
-  { name: "21 Finance", sector: "Fintech", country: "India", logo: "/client-logos/v3/twenty-one-finance.png" },
+  { name: "21 Finance", sector: "Property finance", country: "UK", logo: "/client-logos/v3/twenty-one-finance.png" },
   // Homatico is NOT listed here — it has a full case study (see case-studies.ts)
   // and appears in the index above once Sanity is seeded. Listing it in both
   // places would show the same client twice on one page.

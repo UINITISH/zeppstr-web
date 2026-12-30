@@ -357,16 +357,10 @@ export const PRACTICE_CONTENT: Record<string, PracticeContent> = {
     ],
     practiceNumbers: [
       {
-        figure: "6×",
+        figure: "3×",
         metric: "Conversion rate lift",
-        detail: "0.5% → 3%+ — an order of magnitude across the funnel",
+        detail: "0.93% → 2.7%, Jan–Jul 2023",
         client: "Mini Leaves — DTC lifecycle program",
-      },
-      {
-        figure: "₹60L+/mo",
-        metric: "Owned-channel run rate",
-        detail: "Email + SMS, operated as a single revenue line",
-        client: "Mini Leaves — Indian DTC consumer brand",
       },
       {
         figure: "3 of 12",
@@ -635,7 +629,7 @@ export const PRACTICE_CONTENT: Record<string, PracticeContent> = {
           "Losses ranked by value, so effort goes where the money is rather than where the opinion is",
           "Tests sized before they run — an underpowered test produces a confident wrong answer",
           "Form and checkout work first, because that is where intent is highest and friction costs most",
-          "Mini Leaves moved from 0.5% to over 3% on this work",
+          "Mini Leaves moved from 0.93% to 2.7% on this work",
         ],
       },
       {
@@ -677,15 +671,15 @@ export const PRACTICE_CONTENT: Record<string, PracticeContent> = {
     ],
     practiceNumbers: [
       {
-        figure: "0.5% → 3%+",
+        figure: "0.93% → 2.7%",
         metric: "Site conversion rate",
-        detail: "Six-fold, across multiple cohorts",
+        detail: "Jan–Jul 2023",
         client: "Mini Leaves",
       },
       {
-        figure: "₹60L+",
-        metric: "Monthly run rate",
-        detail: "Following the conversion rebuild",
+        figure: "7.5×",
+        metric: "Monthly online sales",
+        detail: "Jan–Jul 2023",
         client: "Mini Leaves",
       },
       {

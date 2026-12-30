@@ -519,7 +519,11 @@ export default async function SolutionPage({
                 </h2>
               </div>
 
-              <ol className="grid md:grid-cols-3 border-t border-ink-headline/15">
+              <ol
+                className={`grid border-t border-ink-headline/15 ${
+                  practice.practiceNumbers.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"
+                }`}
+              >
                 {practice.practiceNumbers.map((n, i) => (
                   <li
                     key={n.figure}

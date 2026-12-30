@@ -77,15 +77,15 @@ const STATIC_FEATURED_CASES: CaseStudyListItem[] = [
   },
   {
     _id: "static-21finance",
-    headlineMetric: "Category and messaging work in consumer fintech",
-    headlineTimeframe: "positioning · owned channels",
+    headlineMetric: "SEO, Google Ads and PR for a UK property finance company",
+    headlineTimeframe: "about 12 months",
     clientName: "21 Finance",
     slug: { _type: "slug", current: "21-finance" },
     /* Fintech, confirmed by Vikas 17 Sep 2026. There is no fintech industry
        page, so the slug points at professional-services while the NAME — the
        only part a visitor reads — says Fintech. */
     industry: { _id: "ind-fintech", name: "Fintech", slug: { _type: "slug", current: "professional-services" } },
-    country: "India",
+    country: "UK",
     linkHref: "/work",
   },
   {

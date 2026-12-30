@@ -18,9 +18,9 @@ const RESULTS = [
     client: "Wise Market — Australian e-commerce",
   },
   {
-    figure: "6×",
-    metric: "Conversion rate",
-    detail: "0.5% → 3%+ — ₹60L+/month run rate",
+    figure: "7.5×",
+    metric: "Monthly online sales",
+    detail: "₹37,461 → ₹2,80,456, Jan–Jul 2023",
     client: "Mini Leaves — Indian DTC consumer brand",
   },
   {

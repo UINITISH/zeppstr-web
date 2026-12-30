@@ -174,8 +174,8 @@ const META: SeedCaseStudy[] = [
     ],
     // Figures per docs/brand-guidelines.md "proof points" table. Replace with a
     // dated, source-linked figure if you can pull one from the client's analytics.
-    headlineMetric: "0.5% → 3%+ conversion · ₹60L+/mo run rate",
-    headlineTimeframe: "across multiple cohorts",
+    headlineMetric: "7.5× monthly online sales · ad spend 80% → 27% of sales",
+    headlineTimeframe: "January to July 2023",
     founderQuoteId: "quote-mini-leaves-founder",
     publishedAt: "2024-08-10T09:00:00Z",
     markdownFile: "mini-leaves.md",

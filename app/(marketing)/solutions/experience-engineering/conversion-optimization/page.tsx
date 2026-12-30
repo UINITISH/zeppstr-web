@@ -227,10 +227,10 @@ const PROCESS_PHASES = [
 
 const PRACTICE_NUMBERS = [
   {
-    figure: "0.5% → 3%+",
+    figure: "0.93% → 2.7%",
     metric: "Site conversion rate",
     detail:
-      "A six-fold move, sustained across multiple cohorts. It came from the offer and the journey, not from button colours.",
+      "About three times higher, January to July 2023. It came from the offer and the journey, not from button colours.",
     client: "Mini Leaves",
   },
   {

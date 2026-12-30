@@ -195,13 +195,6 @@ const PROCESS_PHASES = [
 
 const PRACTICE_NUMBERS = [
   {
-    figure: "₹60L/mo",
-    metric: "Owned-channel run rate",
-    detail:
-      "Email + SMS, operated as a single revenue line — not a marketing-team line item.",
-    client: "Mini Leaves — DTC consumer",
-  },
-  {
     figure: "70 / 30",
     metric: "Flows vs Campaigns",
     detail:
@@ -783,7 +776,7 @@ export default function LifecycleEmailPage() {
               </h2>
             </div>
 
-            <ol className="grid md:grid-cols-3 border-t border-ink-headline/15">
+            <ol className="grid md:grid-cols-2 border-t border-ink-headline/15">
               {PRACTICE_NUMBERS.map((n, i) => (
                 <li
                   key={n.figure}

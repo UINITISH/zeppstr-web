@@ -182,7 +182,7 @@ export const CHAT_FLOW: Record<string, ChatNode> = {
       {
         label: "Mini Leaves case study",
         href: "/work/mini-leaves",
-        note: "0.5% to 3%+ site conversion",
+        note: "7.5× monthly online sales in 7 months",
       },
     ],
     options: [

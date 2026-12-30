@@ -300,8 +300,8 @@ export function HeroPrimary({
               href: "/work/wise-market",
             },
             {
-              figure: "0.5% → 3%+",
-              label: "site conversion rate",
+              figure: "7.5×",
+              label: "monthly online sales, 7 months",
               note: "DTC brand, India",
               href: "/work/mini-leaves",
             },

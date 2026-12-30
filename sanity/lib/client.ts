@@ -53,6 +53,16 @@ const TEXT_FIXES: Array<[string, string]> = [
   ["AUD 2.7M in six months", "AUD 2.7M in 12 months"],
   ["AUD 2.7 million within six months", "AUD 2.7 million within 12 months"],
   ["67× Revenue Growth in 6 Months", "67× Revenue Growth in 12 Months"],
+  // Mini Leaves: dated store figures, January to July 2023.
+  [
+    "0.5% → 3%+ conversion · ₹60L+/mo run rate",
+    "7.5× monthly online sales · ad spend 80% → 27% of sales",
+  ],
+  ["across multiple cohorts", "January to July 2023"],
+  [
+    "Mini Leaves moved from 0.5% conversion to over 3%",
+    "Mini Leaves moved from 0.93% conversion to 2.7%",
+  ],
 ];
 
 function fixContent<T>(value: T): T {
