@@ -143,7 +143,7 @@ export default function PrivacyPage() {
               </p>
               <ul className="space-y-2 pl-5 list-disc marker:text-ink-muted">
                 <li>Vercel — website hosting and delivery</li>
-                <li>Sanity — content management (no visitor data)</li>
+                <li>Sanity — content management and article comments</li>
                 <li>
                   Findmigo — our customer relationship management (CRM) system,
                   which stores the details you submit and how you reached us
